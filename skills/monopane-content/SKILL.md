@@ -1,6 +1,6 @@
 ---
 name: monopane-content
-description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link or quiz), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, quiz or scorm), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ environment:
 Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 ├── Module        mod_...   optional: groups lessons
 │   └── Lesson    lsn_...
-│       └── Activity  act_...   reading | video | external_link | quiz
+│       └── Activity  act_...   reading | video | external_link | quiz | scorm
 └── Lesson        lsn_...   a lesson may sit directly under the course
     └── Activity  act_...
 ```
@@ -40,8 +40,12 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   `reading` takes `content` (Markdown, up to 100,000 characters) and
   `estimatedMinutes`; `video` and `external_link` take an `https` `url`;
   `quiz` takes `questions` and `passingThreshold` (see the
-  `monopane-quizzes` skill). Monopane stores addresses, not files: pictures
-  and videos are hosted elsewhere.
+  `monopane-quizzes` skill); `scorm` takes a `description`, and its SCORM
+  package (a zip) is uploaded afterwards (`createScormUpload`, a `PUT` of the
+  zip, `completeScormUpload`) and played through `launchActivity` (see
+  https://monopane.io/docs/content-model.md). Monopane stores addresses, not
+  files: pictures and videos are hosted elsewhere; a SCORM package is the one
+  file it keeps.
 - **Deleting a course deletes everything in it**, enrollments, progress and
   credentials included. Ask the person before deleting anything.
 - Scopes: `content:read` to read, `content:write` to write. The connector's
