@@ -1,0 +1,64 @@
+# Monopane skills for coding agents
+
+Skills that teach a coding agent how to build on [Monopane](https://monopane.io),
+the course and progress API: Monopane keeps the courses, users, enrollments,
+progress, quiz grades and credentials, and your code builds the interface.
+Install them once, and the agent keeps knowing how Monopane works after
+setup.
+
+| Skill | What it covers |
+| --- | --- |
+| [`monopane-content`](skills/monopane-content/SKILL.md) | Modelling a course: courses, modules, lessons and activities, their order, and publishing |
+| [`monopane-user-flow`](skills/monopane-user-flow/SKILL.md) | Users, enrollments, progress, completion and credentials; keeping the API key on a server and giving the browser a user token |
+| [`monopane-quizzes`](skills/monopane-quizzes/SKILL.md) | Writing quizzes, keeping their answers out of the browser, and submitting answers for grading |
+| [`monopane-starter`](skills/monopane-starter/SKILL.md) | Deploying the academy starter to monopane.dev and changing a copy of it |
+
+## Install
+
+As a plugin, in every coding agent installed on the machine that takes one
+(Claude Code, Cursor, Codex, GitHub Copilot CLI, VS Code and others):
+
+```sh
+npx plugins add monopane-io/agent-skills
+```
+
+In Claude Code alone, from its own plugin manager:
+
+```sh
+claude plugin marketplace add monopane-io/agent-skills
+claude plugin install monopane@monopane
+```
+
+As standalone skills, for an agent without plugins:
+
+```sh
+npx skills add monopane-io/agent-skills
+```
+
+To update, run the same command again (or `claude plugin update monopane@monopane`).
+
+## Connecting the agent to a project
+
+The skills describe how Monopane works; they do not connect the agent to a
+project. https://monopane.io/get-started.md is the setup guide written for
+an agent: it connects the Monopane MCP server and adds the SDK to a
+codebase.
+
+## Every sample runs
+
+Each skill's code is run against the Monopane API, with `@monopane/sdk` as
+npm installs it, before this repository is updated, so a skill does not
+describe a call that no longer works.
+
+## More
+
+- Guides: https://monopane.io/llms.txt
+- API reference: https://api.monopane.io/docs
+- TypeScript SDK: https://www.npmjs.com/package/@monopane/sdk
+- Python SDK: https://pypi.org/project/monopane/
+- The academy starter: https://github.com/monopane-io/astro-academy
+
+This repository is published from Monopane's own and is overwritten on each
+update; changes made here directly are lost.
+
+MIT licensed.

@@ -1,0 +1,161 @@
+---
+name: monopane-content
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link or quiz), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+license: MIT
+---
+
+# Course content in Monopane
+
+Monopane stores the records of a course; the site that shows it belongs to
+the person you work for. Content is a tree inside one project and one
+environment:
+
+```text
+Course            crs_...   title, slug (unique, lowercase-and-hyphens)
+├── Module        mod_...   optional: groups lessons
+│   └── Lesson    lsn_...
+│       └── Activity  act_...   reading | video | external_link | quiz
+└── Lesson        lsn_...   a lesson may sit directly under the course
+    └── Activity  act_...
+```
+
+## Rules that matter
+
+- **Everything is created as a `draft`.** A user sees an item only when it
+  and everything above it is `published`: the activity, its lesson, the
+  lesson's module if it has one, and the course. Publish from the bottom up
+  (activities, then lessons, then modules, then the course) so nothing
+  appears half-built. `archived` hides an item the way `draft` does.
+- **Completion counts published content only.** An enrollment completes when
+  the user has completed every published activity in a published lesson (in
+  a published module). A course with no published activity never completes.
+- **An API key sees drafts.** A site's server that reads with a key must ask
+  for `status: "published"` on every list and check the parents it shows. A
+  user's own token sees only published content.
+- **Order** is a 0-based `position`. Leave it out and the item goes last. To
+  reorder, send all the IDs in order to the collection's `reorder` route
+  (`reorderModules`, `reorderLessons`, `reorderActivities`). Lesson
+  positions run across the whole course, modules included.
+- **Activity `config` depends on `type`**, and the API checks it:
+  `reading` takes `content` (Markdown, up to 100,000 characters) and
+  `estimatedMinutes`; `video` and `external_link` take an `https` `url`;
+  `quiz` takes `questions` and `passingThreshold` (see the
+  `monopane-quizzes` skill). Monopane stores addresses, not files: pictures
+  and videos are hosted elsewhere.
+- **Deleting a course deletes everything in it**, enrollments, progress and
+  credentials included. Ask the person before deleting anything.
+- Scopes: `content:read` to read, `content:write` to write. The connector's
+  tools (`create_course`, `create_lesson`, `create_activity`,
+  `update_course`, ...) do the same as the SDK calls below.
+
+## With the SDK
+
+The API key stays on a server, in an environment variable, never in code
+that reaches a browser (see the `monopane-user-flow` skill).
+
+```js
+import {
+	client,
+	createActivity,
+	createCourse,
+	createLesson,
+	createModule,
+	deleteCourse,
+	listCourses,
+	listLessons,
+	reorderLessons,
+	updateActivity,
+	updateCourse,
+	updateLesson,
+	updateModule,
+} from "@monopane/sdk";
+
+client.setConfig({
+	baseUrl: "https://api.monopane.io",
+	auth: () => process.env.MONOPANE_API_KEY,
+});
+const projectId = process.env.MONOPANE_PROJECT_ID;
+
+// A course with one module, two lessons in it and a reading in each.
+const { data: course } = await createCourse({
+	throwOnError: true,
+	path: { projectId },
+	body: { title: "Platform basics", slug: "skill-platform-basics", tags: ["onboarding"] },
+});
+const at = { projectId, courseId: course.id };
+const { data: module } = await createModule({
+	throwOnError: true,
+	path: at,
+	body: { title: "Getting started" },
+});
+const lessons = [];
+for (const title of ["Signing in", "Your dashboard"]) {
+	const { data: lesson } = await createLesson({
+		throwOnError: true,
+		path: at,
+		body: { title, moduleId: module.id },
+	});
+	const { data: activity } = await createActivity({
+		throwOnError: true,
+		path: { ...at, lessonId: lesson.id },
+		body: { title, type: "reading", config: { content: `# ${title}\n\nHow it works.` } },
+	});
+	lessons.push({ lesson, activity });
+}
+
+// Put the second lesson first: every ID, in the order wanted.
+await reorderLessons({
+	throwOnError: true,
+	path: at,
+	body: { order: [lessons[1].lesson.id, lessons[0].lesson.id] },
+});
+
+// Publish from the bottom up.
+const published = { status: "published" };
+for (const { lesson, activity } of lessons) {
+	const path = { ...at, lessonId: lesson.id };
+	await updateActivity({ throwOnError: true, path: { ...path, activityId: activity.id }, body: published });
+	await updateLesson({ throwOnError: true, path, body: published });
+}
+await updateModule({ throwOnError: true, path: { ...at, moduleId: module.id }, body: published });
+await updateCourse({ throwOnError: true, path: at, body: published });
+
+// What a site's server reads: the published course by its slug, its lessons in order.
+const { data: found } = await listCourses({
+	throwOnError: true,
+	path: { projectId },
+	query: { slug: "skill-platform-basics", status: "published" },
+});
+const { data: outline } = await listLessons({
+	throwOnError: true,
+	path: { projectId, courseId: found.data[0].id },
+	query: { status: "published" },
+});
+console.log(outline.data.map((lesson) => lesson.title)); // [ 'Your dashboard', 'Signing in' ]
+
+await deleteCourse({ throwOnError: true, path: at });
+```
+
+Every SDK call returns `{ data, error, response }`; with `throwOnError: true`
+it throws the API's error body (`{ error: { code, message } }`) instead.
+Lists are `{ data: [...], nextCursor }`: pass `query.cursor` for the next
+page.
+
+## Before you build
+
+- Ask what the course is for and who takes it, then propose an outline
+  (modules only if there are more than a handful of lessons) before
+  creating anything.
+- A key acts in one environment: `mpk_live_` is `production`, `mpk_test_`
+  another (such as `staging`). Draft and try content with a non-production
+  key; it never shows on the live site.
+- Learning paths (`createPath`, `setPathCourses`) put several courses in
+  order; see the user flow guide.
+
+## Reference
+
+- The content model guide: https://monopane.io/docs/content-model.md
+- Every guide: https://monopane.io/llms.txt
+- API reference: https://api.monopane.io/docs (method names are the
+  operation IDs)
+- Search the guides: `GET https://api.monopane.io/docs/search?q=<words>`

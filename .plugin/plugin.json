@@ -1,0 +1,10 @@
+{
+	"name": "monopane",
+	"version": "0.1.0",
+	"description": "Skills for building on Monopane, the course and progress API: modelling courses, the user flow, quizzes and deploying the academy starter.",
+	"author": { "name": "Monopane", "url": "https://monopane.io" },
+	"homepage": "https://monopane.io",
+	"repository": "https://github.com/monopane-io/agent-skills",
+	"license": "MIT",
+	"keywords": ["monopane", "courses", "learning", "education", "sdk", "api"]
+}
