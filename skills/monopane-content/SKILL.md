@@ -1,6 +1,6 @@
 ---
 name: monopane-content
-description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, quiz, scorm or lab), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm or lab), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ environment:
 Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 ├── Module        mod_...   optional: groups lessons
 │   └── Lesson    lsn_...
-│       └── Activity  act_...   reading | video | external_link | quiz | scorm | lab
+│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab
 └── Lesson        lsn_...   a lesson may sit directly under the course
     └── Activity  act_...
 ```
@@ -38,7 +38,12 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   positions run across the whole course, modules included.
 - **Activity `config` depends on `type`**, and the API checks it:
   `reading` takes `content` (Markdown, up to 100,000 characters) and
-  `estimatedMinutes`; `video` and `external_link` take an `https` `url`;
+  `estimatedMinutes`; `video` and `external_link` take an `https` `url`
+  (a link with `buttonLabel`, such as "Make your own copy", and an `https`
+  `imageUrl` shows as a card with a button: a template to copy); `embed`
+  takes the `https` `url` of a page hosted elsewhere (a game, a simulation),
+  framed in the lesson, with `height` (200 to 2000, default 600) and
+  `description`;
   `quiz` takes `questions` and `passingThreshold` (see the
   `monopane-quizzes` skill); `scorm` takes a `description`, and its SCORM
   package (a zip) is uploaded afterwards (`createScormUpload`, a `PUT` of the
