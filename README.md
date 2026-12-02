@@ -1,8 +1,10 @@
 # Monopane skills for coding agents
 
 Skills that teach a coding agent how to build on [Monopane](https://monopane.io),
-the course and progress API: Monopane keeps the courses, users, enrollments,
-progress, quiz grades and credentials, and your code builds the interface.
+the backend of an academy: Monopane keeps the courses, the progress of the
+people taking them (users, in the API), quiz grades and certificates, and can
+host the site that shows them; the person building the academy, or their
+agent, builds what people see.
 Install them once, and the agent keeps knowing how Monopane works after
 setup.
 

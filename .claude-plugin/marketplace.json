@@ -5,7 +5,7 @@
 		{
 			"name": "monopane",
 			"source": "./",
-			"description": "Skills for building on Monopane, the course and progress API: modelling courses, the user flow, quizzes and deploying the academy starter.",
+			"description": "Skills for building an academy on Monopane, the backend that keeps its courses, progress, quiz grades and certificates: modelling courses, the user flow, quizzes and deploying the academy starter.",
 			"homepage": "https://monopane.io",
 			"repository": "https://github.com/monopane-io/agent-skills",
 			"license": "MIT"
