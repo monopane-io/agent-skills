@@ -60,7 +60,10 @@ create the user (your own ID as externalId)
 - Credentials: `createCredential` on a completed enrollment (409
   `ENROLLMENT_NOT_COMPLETED` otherwise; asking again returns the same one).
   Its `code` is public: anyone verifies it with `verifyCredential`, no key.
-  Only production credentials verify.
+  Only production credentials verify. A valid one is also a signed Open
+  Badge 3.0 at its `openBadgeUrl` (text to save as a `.jwt` file, for a
+  wallet or a verifier); the field is null when it is revoked or not in
+  production.
 - Webhooks (`enrollment.completed`, `activity.completed`, ...) tell your
   server when things happen instead of polling.
 
