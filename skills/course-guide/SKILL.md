@@ -1,0 +1,111 @@
+---
+name: course-guide
+description: Recommend one or two courses or learning paths from an academy's published catalogue (its /catalog.json or /llms.txt) for what a person says they want to learn, and, once the person has connected the academy's user connector, teach the chosen course lesson by lesson. Use when someone asks what to learn at an academy, which course to take next, or to be taught a course there. A template: copy it into your own academy's skill and set its address.
+license: MIT
+---
+
+# Course guide
+
+An academy built on Monopane (the starter, or any site that does the same)
+publishes its catalogue in two files on its own address:
+
+- `/catalog.json`: every published course and learning path, with its
+  address, description, tags, length, level and whether it is paid.
+- `/llms.txt`: the same list as text, for reading straight into a prompt.
+
+Both are public and the same for everyone. Nothing in them is about the
+person asking.
+
+**To make this your academy's skill**, copy this folder, rename it (for
+example `acme-academy-guide`), change `name` and `description` above to name
+your academy, and set the address below. The people who take your courses install it like any
+other skill.
+
+```text
+Academy: https://academy.example.com
+```
+
+## Recommending
+
+1. Ask what the person wants to be able to do, and how much they already
+   know, if they have not said.
+2. Read `<academy>/catalog.json` (or `/llms.txt`). Never guess a course that
+   is not in it, and never invent an address.
+3. Recommend **one or two** items: the best match, and a second only when it
+   is a real alternative (a shorter course, the next level, or a learning
+   path that contains the first). For each, say in a sentence why it fits,
+   with its length and level when the catalogue gives them, and link its
+   `url`.
+4. Say when a course is `paid`: it is bought on its page before it can be
+   taken.
+5. If nothing fits, say so and name the closest course rather than stretching
+   a match.
+
+This is the ranking in code, for an agent that can run it. It scores each
+course by the person's words in its title, tags and description, as the
+academy's own search does:
+
+```js
+const academy = process.env.ACADEMY_URL; // https://academy.example.com
+const wants = "get started with the academy";
+
+const reply = await fetch(`${academy}/catalog.json`);
+if (!reply.ok) throw new Error(`No catalogue at ${academy}: ${reply.status}`);
+const catalog = await reply.json();
+
+const words = wants.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 2);
+function score(course) {
+	const title = course.title.toLowerCase();
+	const tags = course.tags.join(" ").toLowerCase();
+	const about = `${course.description ?? ""} ${course.audience ?? ""}`.toLowerCase();
+	let total = 0;
+	for (const word of words) {
+		if (title.includes(word)) total += 3;
+		if (tags.includes(word)) total += 2;
+		if (about.includes(word)) total += 1;
+	}
+	return total;
+}
+
+const ranked = catalog.courses
+	.map((course) => ({ course, score: score(course) }))
+	.filter((entry) => entry.score > 0)
+	.sort((a, b) => b.score - a.score)
+	.slice(0, 2);
+
+for (const { course } of ranked) {
+	const length = course.estimatedMinutes ? `${course.estimatedMinutes} min` : "length not stated";
+	console.log(`${course.title} (${length}${course.access === "paid" ? ", paid" : ""}): ${course.url}`);
+}
+// A learning path that holds the best match is worth naming too.
+const best = ranked[0]?.course.slug;
+for (const path of catalog.paths.filter((entry) => best && entry.courses.includes(best))) {
+	console.log(`Part of the learning path ${path.title}: ${path.url}`);
+}
+```
+
+## Teaching a course
+
+Taking a course, recording progress and earning a certificate need the
+person's own account at the academy. An academy can offer its **user
+connector**, an MCP server at
+`https://api.monopane.io/projects/<project>/learn/mcp`, which the person
+connects to their agent with a credential the academy gives them (sent as
+`Authorization: Bearer <credential>`). With it connected:
+
+- `search_courses` and `get_course` find a course and show its outline,
+  whether the person is enrolled, and what they have finished.
+- `get_next_activity` gives the next thing to learn, with its content.
+  Teach it in your own words and check understanding before moving on, then
+  `record_progress` with `completed`.
+- A quiz comes **without its answers**. Ask each question, let the person
+  answer, and send their answers with `submit_quiz`: the academy grades it.
+  Never answer for them or hint at the right option before they submit.
+- Labs and SCORM packages run on the academy's site; send the person there.
+- Enrolling and buying happen on the academy's site. When a tool says the
+  person is not enrolled, tell them where to do it.
+- `get_my_progress` and `list_my_credentials` show where they stand and the
+  certificates they have.
+
+Without the connector, link the course's page and let the person take it
+there.
