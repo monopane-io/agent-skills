@@ -1,6 +1,6 @@
 ---
 name: monopane-content
-description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm or lab), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab or practice), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ environment:
 Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 ├── Module        mod_...   optional: groups lessons
 │   └── Lesson    lsn_...
-│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab
+│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice
 └── Lesson        lsn_...   a lesson may sit directly under the course
     └── Activity  act_...
 ```
@@ -54,7 +54,11 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   which Monopane asks, signed, whether the user did the step) and optional
   `sequential`, or `mode: "embed"` with a lab provider's `embedUrl`. Checks
   are signed with the environment's check secret, which an owner or admin
-  makes (see https://monopane.io/docs/labs.md). Monopane stores addresses, not
+  makes (see https://monopane.io/docs/labs.md). `practice` is a task on the
+  person's own site, graded by their own backend: `url` (`https`, where the
+  task is) and `description`; their backend reports each attempt's result
+  with a key that has `assessments:write`, and a passed one completes it
+  (see https://monopane.io/docs/practice.md). Monopane stores addresses, not
   files: pictures and videos are hosted elsewhere; a SCORM package is the one
   file it keeps.
 - **Deleting a course deletes everything in it**, enrollments, progress and
