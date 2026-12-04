@@ -59,8 +59,10 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   task is) and `description`; their backend reports each attempt's result
   with a key that has `assessments:write`, and a passed one completes it
   (see https://monopane.io/docs/practice.md). Monopane stores addresses, not
-  files: pictures and videos are hosted elsewhere; a SCORM package is the one
-  file it keeps.
+  videos: a video is hosted elsewhere. The files it keeps are SCORM packages
+  and the pictures and PDFs of courses (a course's cover, a reading's
+  picture), uploaded with `createUpload`, a `PUT` and `completeUpload` (see
+  "Pictures and PDFs" in https://monopane.io/docs/content-model.md).
 - **Deleting a course deletes everything in it**, enrollments, progress and
   credentials included. Ask the person before deleting anything.
 - Scopes: `content:read` to read, `content:write` to write. The connector's
