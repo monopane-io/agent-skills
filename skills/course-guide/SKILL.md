@@ -101,7 +101,10 @@ connects to their agent with a credential the academy gives them (sent as
 - A quiz comes **without its answers**. Ask each question, let the person
   answer, and send their answers with `submit_quiz`: the academy grades it.
   Never answer for them or hint at the right option before they submit.
-- Labs and SCORM packages run on the academy's site; send the person there.
+- An acknowledgement is a statement the person confirms. Show it word for
+  word, and call `confirm_acknowledgement` only once they say they confirm it.
+- Labs, practice tasks, SCORM packages and content providers' courses run on
+  the academy's site; send the person there.
 - Enrolling and buying happen on the academy's site. When a tool says the
   person is not enrolled, tell them where to do it.
 - `get_my_progress` and `list_my_credentials` show where they stand and the
