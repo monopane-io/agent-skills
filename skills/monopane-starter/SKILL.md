@@ -79,12 +79,16 @@ for (const deployment of deployments.data) {
 - A new academy has no courses and says so. Offer to write a first one (the
   `monopane-content` skill), or the person writes it at `/admin` on the
   site, signed in with their Monopane account.
-- Sign-in starts in demo mode. Ask which mode to use and set `AUTH_MODE` in
-  the project's environment variables: `magic-link` (email links, sent by
-  Monopane), or single sign-on with the person's own product, `jwt` or
-  `oidc` (the starter's README, "Signing users in with your own product").
-  `SSO_JWT_SECRET` and `OIDC_CLIENT_SECRET` are for the person to set as
-  secrets; never write them into the repository or the conversation.
+- On monopane.dev, production signs people in with a link Monopane emails
+  them (`AUTH_MODE` `magic-link`) from the first deployment; previews keep
+  demo sign-in, where anyone signs in as anyone. If the people taking the
+  courses already have accounts with the person's own product, offer single
+  sign-on with it instead: set `AUTH_MODE` to `jwt` or `oidc` in the
+  project's environment variables (the starter's README, "Signing users in
+  with your own product"). `SSO_JWT_SECRET` and `OIDC_CLIENT_SECRET` are for
+  the person to set as secrets; never write them into the repository or the
+  conversation. A copy run on the person's own Cloudflare account starts in
+  demo mode.
 
 ## Changing a copy of the starter
 
