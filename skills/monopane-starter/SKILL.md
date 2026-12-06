@@ -95,7 +95,7 @@ for (const deployment of deployments.data) {
   `--brand-font`, `--brand-radius`, `--brand-tint`); every other colour,
   light and dark, is worked out from them, so do not write fixed colours.
   To restyle an academy without a commit, set the project's branding
-  instead (the console's Settings, Branding; or `PUT
+  instead (the academy's admin area, `/admin/settings`; or `PUT
   /projects/{projectId}/branding` with `color`, `font`, `radius`, `tint`,
   `logoUrl` and `name`): the site reads it on each request and it wins over
   the stylesheet. `POST /projects/{projectId}/branding/detect` proposes one
