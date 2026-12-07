@@ -56,7 +56,9 @@ create the user (your own ID as externalId)
   for a progress bar.
 - A paid course (one with an active offer) enrolls only a user who has paid
   (402 `PAYMENT_REQUIRED`), unless the call sends `grant: true` to give it
-  away on purpose.
+  away on purpose, or the user redeems an access code a company was given
+  (`POST /projects/{projectId}/access-codes/redeem` with `{ code, userId }`,
+  `enrollments:write`; the enrollment's `source` is then `access_code`).
 - Credentials: `createCredential` on a completed enrollment (409
   `ENROLLMENT_NOT_COMPLETED` otherwise; asking again returns the same one).
   Its `code` is public: anyone verifies it with `verifyCredential`, no key.
