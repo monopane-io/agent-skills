@@ -12,6 +12,9 @@ publishes its catalogue in two files on its own address:
 - `/catalog.json`: every published course and learning path, with its
   address, description, tags, length, level and whether it is paid.
 - `/llms.txt`: the same list as text, for reading straight into a prompt.
+- `/search.json?q=<words>`: the courses and paths that match the words, best
+  first, in the same shapes, each course with the lessons where the words
+  were found (`matches`). `/catalog.json` gives its address as `search`.
 
 Both are public and the same for everyone. Nothing in them is about the
 person asking.
@@ -29,8 +32,11 @@ Academy: https://academy.example.com
 
 1. Ask what the person wants to be able to do, and how much they already
    know, if they have not said.
-2. Read `<academy>/catalog.json` (or `/llms.txt`). Never guess a course that
-   is not in it, and never invent an address.
+2. Read `<academy>/catalog.json` (or `/llms.txt`). When the catalogue is
+   long, or the person names something a course would teach rather than a
+   subject, search it instead: its `search` address searches the lessons'
+   text too. Never guess a course that is not in it, and never invent an
+   address.
 3. Recommend **one or two** items: the best match, and a second only when it
    is a real alternative (a shorter course, the next level, or a learning
    path that contains the first). For each, say in a sentence why it fits,
@@ -41,9 +47,9 @@ Academy: https://academy.example.com
 5. If nothing fits, say so and name the closest course rather than stretching
    a match.
 
-This is the ranking in code, for an agent that can run it. It scores each
-course by the person's words in its title, tags and description, as the
-academy's own search does:
+This is the ranking in code, for an agent that can run it. It asks the
+academy's own search, and scores the catalogue itself only for an academy
+that has none:
 
 ```js
 const academy = process.env.ACADEMY_URL; // https://academy.example.com
@@ -53,32 +59,41 @@ const reply = await fetch(`${academy}/catalog.json`);
 if (!reply.ok) throw new Error(`No catalogue at ${academy}: ${reply.status}`);
 const catalog = await reply.json();
 
-const words = wants.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 2);
-function score(course) {
-	const title = course.title.toLowerCase();
-	const tags = course.tags.join(" ").toLowerCase();
-	const about = `${course.description ?? ""} ${course.audience ?? ""}`.toLowerCase();
-	let total = 0;
-	for (const word of words) {
-		if (title.includes(word)) total += 3;
-		if (tags.includes(word)) total += 2;
-		if (about.includes(word)) total += 1;
-	}
-	return total;
+let ranked;
+if (catalog.search) {
+	// The academy's search: titles, topics, descriptions and the lessons' text, best first.
+	const found = await fetch(catalog.search.replace("{query}", encodeURIComponent(wants)));
+	if (!found.ok) throw new Error(`The search at ${academy} answered ${found.status}`);
+	ranked = (await found.json()).courses.slice(0, 2);
+} else {
+	// An older academy: score each course by the words in its title, tags and description.
+	const words = wants.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 2);
+	const score = (course) => {
+		const title = course.title.toLowerCase();
+		const tags = course.tags.join(" ").toLowerCase();
+		const about = `${course.description ?? ""} ${course.audience ?? ""}`.toLowerCase();
+		return words.reduce(
+			(total, word) =>
+				total + (title.includes(word) ? 3 : 0) + (tags.includes(word) ? 2 : 0) + (about.includes(word) ? 1 : 0),
+			0,
+		);
+	};
+	ranked = catalog.courses
+		.map((course) => ({ course, score: score(course) }))
+		.filter((entry) => entry.score > 0)
+		.sort((a, b) => b.score - a.score)
+		.slice(0, 2)
+		.map((entry) => entry.course);
 }
 
-const ranked = catalog.courses
-	.map((course) => ({ course, score: score(course) }))
-	.filter((entry) => entry.score > 0)
-	.sort((a, b) => b.score - a.score)
-	.slice(0, 2);
-
-for (const { course } of ranked) {
+for (const course of ranked) {
 	const length = course.estimatedMinutes ? `${course.estimatedMinutes} min` : "length not stated";
 	console.log(`${course.title} (${length}${course.access === "paid" ? ", paid" : ""}): ${course.url}`);
+	// Where the search found the words, when it was in a lesson.
+	for (const match of course.matches ?? []) console.log(`  covered in the lesson ${match.title}`);
 }
 // A learning path that holds the best match is worth naming too.
-const best = ranked[0]?.course.slug;
+const best = ranked[0]?.slug;
 for (const path of catalog.paths.filter((entry) => best && entry.courses.includes(best))) {
 	console.log(`Part of the learning path ${path.title}: ${path.url}`);
 }
