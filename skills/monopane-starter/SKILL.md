@@ -100,10 +100,13 @@ for (const deployment of deployments.data) {
   light and dark, is worked out from them, so do not write fixed colours.
   To restyle an academy without a commit, set the project's branding
   instead (the academy's admin area, `/admin/settings`; or `PUT
-  /projects/{projectId}/branding` with `color`, `font`, `radius`, `tint`,
-  `logoUrl` and `name`): the site reads it on each request and it wins over
-  the stylesheet. `POST /projects/{projectId}/branding/detect` proposes one
-  from a company's domain and changes nothing.
+  /projects/{projectId}/branding` with `color`, `colorScheme` (`auto`,
+  `light` or `dark`), `font`, `radius`, `tint`, `logoUrl` and `name`): the
+  site reads it on each request and it wins over the stylesheet. Import
+  brand (`POST /projects/{projectId}/branding/import` with `{ "address":
+  "acme.com" }`) opens the company's website in a browser and proposes the
+  branding that copies it, with the links of its header (`navigation`),
+  and changes nothing.
   Pages compose components (`src/components/ui`), blocks
   (`src/components/blocks`) and layouts (`src/layouts`); `npm run dev` and
   `/design` shows them all.
