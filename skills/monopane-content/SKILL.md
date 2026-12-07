@@ -25,7 +25,11 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   and everything above it is `published`: the activity, its lesson, the
   lesson's module if it has one, and the course. Publish from the bottom up
   (activities, then lessons, then modules, then the course) so nothing
-  appears half-built. `archived` hides an item the way `draft` does.
+  appears half-built, or publish a whole course and every draft in it in
+  one request: `POST /projects/{projectId}/courses/{courseId}/publish`
+  (archived items stay archived). `GET .../courses/{courseId}/drafts` counts
+  what is still a draft, activities included. `archived` hides an item the
+  way `draft` does.
 - **Completion counts published content only.** An enrollment completes when
   the user has completed every published activity in a published lesson (in
   a published module). A course with no published activity never completes.
