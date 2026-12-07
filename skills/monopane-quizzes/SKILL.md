@@ -28,7 +28,8 @@ the result once they have submitted:
 
 Letter case is ignored, and, except for a `contains` short answer, spaces at
 either end. Every question weighs the same; an unanswered one is wrong.
-`correctAnswer` must be one of `options` word for word.
+`correctAnswer`, and each of `correctAnswers`, must be one of `options`
+(compared the same way), or saving the quiz answers 422.
 
 Write questions that test what the lesson taught, with plausible wrong
 options, and list several `acceptedAnswers` for a blank (spellings,
