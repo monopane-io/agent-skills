@@ -59,6 +59,11 @@ create the user (your own ID as externalId)
   away on purpose, or the user redeems an access code a company was given
   (`POST /projects/{projectId}/access-codes/redeem` with `{ code, userId }`,
   `enrollments:write`; the enrollment's `source` is then `access_code`).
+- A course with `prerequisites` enrolls only a user who has completed each
+  published one (409 `PREREQUISITES_NOT_MET`, the courses still to do in
+  `details.courseIds`, in order); show the person what comes first rather
+  than retrying. `grant: true` sets them aside too. An enrollment that
+  exists is never held back.
 - Credentials: `createCredential` on a completed enrollment (409
   `ENROLLMENT_NOT_COMPLETED` otherwise; asking again returns the same one).
   Its `code` is public: anyone verifies it with `verifyCredential`, no key.

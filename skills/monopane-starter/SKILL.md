@@ -117,6 +117,11 @@ for (const deployment of deployments.data) {
   the admin area's in `src/lib/admin/`. The site's API key is read on the
   server only; `npm run test:build` fails if it reaches what is sent to
   browsers.
+- To put the company's own website header on the academy (the real
+  component, not a lookalike), follow `DESIGN.md`, "Bring your own header",
+  and the `monopane-own-header` skill: the header renders
+  `academyNav(Astro)` from `src/lib/academy-nav.ts`. Import brand's
+  `site.framework` says what the website is built with.
 - Run `npm test`, `npm run check` and `npm run build` before pushing.
 
 ## Reference

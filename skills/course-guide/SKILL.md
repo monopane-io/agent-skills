@@ -10,7 +10,8 @@ An academy built on Monopane (the starter, or any site that does the same)
 publishes its catalogue in two files on its own address:
 
 - `/catalog.json`: every published course and learning path, with its
-  address, description, tags, length, level and whether it is paid.
+  address, description, tags, length, level, whether it is paid and the
+  courses to complete before it (`prerequisites`, by slug, in order).
 - `/llms.txt`: the same list as text, for reading straight into a prompt.
 - `/search.json?q=<words>`: the courses and paths that match the words, best
   first, in the same shapes, each course with the lessons where the words
@@ -44,7 +45,11 @@ Academy: https://academy.example.com
    `url`.
 4. Say when a course is `paid`: it is bought on its page before it can be
    taken.
-5. If nothing fits, say so and name the closest course rather than stretching
+5. A course with `prerequisites` opens only once those are completed. When
+   the person has not done them, recommend the first of them before the
+   course itself, and say that the course comes after it. With the user
+   connector, `get_course` says which ones they have completed.
+6. If nothing fits, say so and name the closest course rather than stretching
    a match.
 
 This is the ranking in code, for an agent that can run it. It asks the
@@ -86,11 +91,17 @@ if (catalog.search) {
 		.map((entry) => entry.course);
 }
 
+const bySlug = new Map(catalog.courses.map((course) => [course.slug, course]));
 for (const course of ranked) {
 	const length = course.estimatedMinutes ? `${course.estimatedMinutes} min` : "length not stated";
 	console.log(`${course.title} (${length}${course.access === "paid" ? ", paid" : ""}): ${course.url}`);
 	// Where the search found the words, when it was in a lesson.
 	for (const match of course.matches ?? []) console.log(`  covered in the lesson ${match.title}`);
+	// What comes first: recommend it before the course, unless the person has done it.
+	for (const slug of course.prerequisites ?? []) {
+		const before = bySlug.get(slug);
+		if (before) console.log(`  after ${before.title}: ${before.url}`);
+	}
 }
 // A learning path that holds the best match is worth naming too.
 const best = ranked[0]?.slug;

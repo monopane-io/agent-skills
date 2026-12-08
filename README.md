@@ -14,6 +14,7 @@ setup.
 | [`monopane-user-flow`](skills/monopane-user-flow/SKILL.md) | Users, enrollments, progress, completion and credentials; keeping the API key on a server and giving the browser a user token |
 | [`monopane-quizzes`](skills/monopane-quizzes/SKILL.md) | Writing quizzes, keeping their answers out of the browser, and submitting answers for grading |
 | [`monopane-starter`](skills/monopane-starter/SKILL.md) | Deploying the academy starter to monopane.dev and changing a copy of it |
+| [`monopane-own-header`](skills/monopane-own-header/SKILL.md) | Putting the company's own website header on a copy of the academy starter, fed by `academyNav` |
 | [`course-guide`](skills/course-guide/SKILL.md) | A template for your academy's own skill: recommends one or two courses from its `/catalog.json`, and teaches one through its user connector |
 
 ## Install

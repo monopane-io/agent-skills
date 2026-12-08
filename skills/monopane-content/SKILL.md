@@ -33,6 +33,16 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 - **Completion counts published content only.** An enrollment completes when
   the user has completed every published activity in a published lesson (in
   a published module). A course with no published activity never completes.
+- **A course can need others first.** Its `prerequisites` are up to 10
+  courses of the same project and environment, in the order to take them,
+  set with `PUT /projects/{projectId}/courses/{courseId}/prerequisites`
+  (`{ "courseIds": [...] }`, replacing the list). Enrolling a user who has
+  not completed every published one is 409 `PREREQUISITES_NOT_MET` (the
+  courses still to do in `details.courseIds`) unless the enrollment is a
+  grant; a course that needs itself, directly or through others, is 422
+  `PREREQUISITE_CYCLE`. Use them when a course assumes another ("Advanced
+  reporting" after "Reporting basics"); a learning path holds an order only
+  for the people enrolled in it.
 - **An API key sees drafts.** A site's server that reads with a key must ask
   for `status: "published"` on every list and check the parents it shows. A
   user's own token sees only published content.
