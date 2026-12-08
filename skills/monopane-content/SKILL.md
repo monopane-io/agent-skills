@@ -83,6 +83,17 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   and the pictures and PDFs of courses (a course's cover, a reading's
   picture), uploaded with `createUpload`, a `PUT` and `completeUpload` (see
   "Pictures and PDFs" in https://monopane.io/docs/content-model.md).
+- **Lessons can open over time.** A lesson or module may have
+  `releaseAfterDays` (1 to 3650 days after the user enrolls) or
+  `releaseDate` (`2027-01-12`: the start of that day, UTC; or a time with a
+  zone), never both; a lesson in a module opens at the later of the two.
+  A course with `sequential: true` opens each published lesson once every
+  published lesson before it is complete. Until a lesson opens, a user's own
+  credential gets 403 `LESSON_NOT_OPEN` for its activities, and recording
+  work on them is 409 `LESSON_NOT_OPEN` with any credential. A site asks
+  `GET .../enrollments/{enrollmentId}/lessons` (`listEnrollmentLessons`)
+  which lessons are `open`, `scheduled` (`opensAt`) or `waiting`
+  (`waitingFor`); see https://monopane.io/docs/content-model.md.
 - **Deleting a course deletes everything in it**, enrollments, progress and
   credentials included. Ask the person before deleting anything.
 - Scopes: `content:read` to read, `content:write` to write. The connector's
