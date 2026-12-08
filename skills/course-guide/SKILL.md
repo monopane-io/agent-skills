@@ -130,6 +130,11 @@ connects to their agent with a credential the academy gives them (sent as
   person is not enrolled, tell them where to do it.
 - `get_my_progress` and `list_my_credentials` show where they stand and the
   certificates they have.
+- `read_discussion` shows what people in the course asked and were told,
+  thread by thread (one lesson's, with `lesson`), when the academy has
+  turned its discussion on. When the person is stuck, look there first and
+  point them to the thread that settles it. It only reads: a post is the
+  person's own words, written on the academy's site, never by you.
 
 Without the connector, link the course's page and let the person take it
 there.
