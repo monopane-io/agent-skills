@@ -101,7 +101,9 @@ for (const deployment of deployments.data) {
   To restyle an academy without a commit, set the project's branding
   instead (the academy's admin area, `/admin/settings`; or `PUT
   /projects/{projectId}/branding` with `color`, `darkColor` (dark mode's
-  own main colour; null: worked out from `color`), `colorScheme` (`auto`,
+  own main colour; null: worked out from `color`), `headerColor` (a colour
+  to fill the header with, for a logo made for a coloured bar; its words
+  are white or black, whichever reads), `colorScheme` (`auto`,
   `light` or `dark`), `font`, `radius`, `tint`, `logoUrl` and `name`): the
   site reads it on each request and it wins over the stylesheet. Import
   brand (`POST /projects/{projectId}/branding/import` with `{ "address":
