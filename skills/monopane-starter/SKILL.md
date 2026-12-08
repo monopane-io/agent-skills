@@ -95,12 +95,13 @@ for (const deployment of deployments.data) {
 - Clone the `repository` and push: each push deploys. The README covers
   running it locally against the person's project.
 - **Read `DESIGN.md` in the repository before changing a page.** The look
-  comes from four values at the top of `src/styles/global.css` (`--brand`,
-  `--brand-font`, `--brand-radius`, `--brand-tint`); every other colour,
+  comes from five values at the top of `src/styles/global.css` (`--brand`,
+  `--brand-dark`, `--brand-font`, `--brand-radius`, `--brand-tint`); every other colour,
   light and dark, is worked out from them, so do not write fixed colours.
   To restyle an academy without a commit, set the project's branding
   instead (the academy's admin area, `/admin/settings`; or `PUT
-  /projects/{projectId}/branding` with `color`, `colorScheme` (`auto`,
+  /projects/{projectId}/branding` with `color`, `darkColor` (dark mode's
+  own main colour; null: worked out from `color`), `colorScheme` (`auto`,
   `light` or `dark`), `font`, `radius`, `tint`, `logoUrl` and `name`): the
   site reads it on each request and it wins over the stylesheet. Import
   brand (`POST /projects/{projectId}/branding/import` with `{ "address":
