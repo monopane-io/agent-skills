@@ -1,6 +1,6 @@
 ---
 name: monopane-content
-description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice or live_session), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice, live_session or hand_in), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ environment:
 Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 ├── Module        mod_...   optional: groups lessons
 │   └── Lesson    lsn_...
-│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session
+│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session | hand_in
 └── Lesson        lsn_...   a lesson may sit directly under the course
     └── Activity  act_...
 ```
@@ -78,7 +78,12 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   (`createLiveSession`: `startsAt`, `timeZone`, `durationMinutes`,
   `capacity`, an `https` `joinUrl` or a `location`), users register for
   one, and attendance the academy marks completes it (see
-  https://monopane.io/docs/live-sessions.md). Monopane stores addresses, not
+  https://monopane.io/docs/live-sessions.md). `hand_in` is work a user hands
+  in on the academy's site (text, files or both) for someone at the academy
+  to grade with written feedback: `instructions` (Markdown), `text` and
+  `files` (both true unless set), `maxScore` with `passMark` or neither, and
+  `reviewers` (accounts or local admins who can grade); a pass completes it
+  (see https://monopane.io/docs/hand-ins.md). Monopane stores addresses, not
   videos: a video is hosted elsewhere. The files it keeps are SCORM packages
   and the pictures and PDFs of courses (a course's cover, a reading's
   picture), uploaded with `createUpload`, a `PUT` and `completeUpload` (see
