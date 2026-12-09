@@ -89,6 +89,14 @@ for (const deployment of deployments.data) {
   the person to set as secrets; never write them into the repository or the
   conversation. A copy run on the person's own Cloudflare account starts in
   demo mode.
+- The academy can have an AI tutor at the foot of its catalogue and under
+  each lesson: it answers people's questions from the academy's own courses,
+  with links to the lessons it used, and never answers a quiz they have
+  open. It is off until an owner or admin turns it on (the admin area's
+  Settings, AI tutor; or `PUT /projects/{projectId}/tutor-settings` with
+  `{ "enabled": true }`) and the project has a monthly AI budget, which the
+  person sets in the console since every answer costs:
+  https://monopane.io/docs/tutor.md
 
 ## Changing a copy of the starter
 
@@ -129,5 +137,6 @@ for (const deployment of deployments.data) {
 ## Reference
 
 - Deployments, previews, domains and variables: https://monopane.io/docs/deployments.md
+- The AI tutor: https://monopane.io/docs/tutor.md
 - The agent's setup guide: https://monopane.io/get-started.md
 - The starter: https://github.com/monopane-io/astro-academy
