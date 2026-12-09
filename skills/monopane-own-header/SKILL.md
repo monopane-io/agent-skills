@@ -64,7 +64,12 @@ own code, in the prompt it offers. Through the API, `POST
 /projects/{projectId}/branding/import` with `{ "address": "acme.com" }`
 answers `site.framework`: `nuxt`, `next`, `astro`, `sveltekit`, `gatsby`,
 `webflow`, `wordpress` or `other`, with the header's links
-(`navigation`) and logo (`proposal.logoUrl`).
+(`navigation`) and logo (`proposal.logoUrl`). On a template it answers a
+job (202) and also commits the academy's theme to its source: the answer is
+the job's `result` (`GET /projects/{projectId}/jobs/{jobId}`, which takes
+`analytics:read`), and its commit is `result.source.commit`
+(`result.source` is null when Monopane could not write one), so get the source (step 0) after the job
+ends.
 
 ## 2. Add Astro's integration for it (a copy of the starter)
 
@@ -165,7 +170,13 @@ Authorization: Bearer $MONOPANE_API_KEY
 The answer is `{ commit, deployment }`: Monopane builds the commit as a
 preview (`deployment.status` goes from `queued` to `ready`; follow it with
 `GET /projects/$PROJECT_ID/deployments/$DEPLOYMENT_ID`), at
-`https://<deployment.hostname>`. A 409 `STALE_PARENT` means someone
+`deployment.url`. A preview asks for a Monopane sign-in (unless the
+project turned protection off): to fetch it from a
+script, make a bypass secret (`POST
+/projects/$PROJECT_ID/deployment-protection/bypass`, an owner's or admin's,
+or a key with `deployments:write`), send it in the
+`x-monopane-protection-bypass` header, and remove it after (`DELETE` on the
+same address). A 409 `STALE_PARENT` means someone
 committed first: get the newest source again, make your change on top of
 it and commit again. A build that fails says why in its log
 (`GET .../deployments/$DEPLOYMENT_ID/log`); fix it in a new commit. Open the
