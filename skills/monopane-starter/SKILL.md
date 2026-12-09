@@ -127,6 +127,27 @@ for (const deployment of deployments.data) {
   the admin area's in `src/lib/admin/`. The site's API key is read on the
   server only; `npm run test:build` fails if it reaches what is sent to
   browsers.
+- **Words are messages.** Every word of a user page is in
+  `src/messages/<tag>.ts`, one file per language (`en`, `fr`, `de`, `es`,
+  `pt-BR`; `en.ts` is the reference), and a page asks for it with
+  `Astro.locals.t("key")` (`context.locals.t` in `src/lib/pages.ts`). A new
+  or changed word goes into every language's file in the same commit; `npm
+  test` fails on a key missing or extra, a `{placeholder}` that differs from
+  English's, or a word left in a user page's markup. Place things by start
+  and end (`ms-`, `pe-`, `text-start`), never left and right: a language
+  written right to left mirrors the pages. `DESIGN.md`, "Words in every
+  language", has the rest. The admin area is in English.
+- **To add a language** to an academy run as its own code: copy
+  `src/messages/en.ts` to `src/messages/<tag>.ts` (a BCP 47 tag such as
+  `it` or `ja`), translate every message keeping each `{placeholder}` and
+  giving counted ones the plural forms the language has, and add the tag to
+  `words.languages` in `academy.json` (`words.language` is the academy's
+  own, offered always). Visitors then choose it from the list at the foot of
+  every page, or get it from their browser. Have a person who speaks the
+  language read it before the academy's people do. An academy run from a
+  template offers only the languages Monopane ships
+  (`PUT /projects/{projectId}/template-settings` with `words.language` and
+  `words.languages`).
 - To put the company's own website header on the academy (the real
   component, not a lookalike), follow `DESIGN.md`, "Bring your own header",
   and the `monopane-own-header` skill: the header renders
