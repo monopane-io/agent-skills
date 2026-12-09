@@ -108,8 +108,10 @@ for (const deployment of deployments.data) {
   site reads it on each request and it wins over the stylesheet. Import
   brand (`POST /projects/{projectId}/branding/import` with `{ "address":
   "acme.com" }`) opens the company's website in a browser and proposes the
-  branding that copies it, with the links of its header (`navigation`),
-  and changes nothing.
+  branding that copies it, with the links of its header (`navigation`)
+  and its style (`header.style`: `bar`, or `floating` when the site's
+  header is inset and rounded), and changes nothing. In `academy.json`,
+  `header.style` and `navigation` set the academy's own header.
   Pages compose components (`src/components/ui`), blocks
   (`src/components/blocks`) and layouts (`src/layouts`); `npm run dev` and
   `/design` shows them all.

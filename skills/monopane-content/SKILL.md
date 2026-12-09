@@ -203,6 +203,15 @@ page.
   key; it never shows on the live site.
 - Learning paths (`createPath`, `setPathCourses`) put several courses in
   order; see the user flow guide.
+- The person may have the course already, as a PDF, slides or a Word
+  file. You can write it from that yourself; or Monopane drafts one in a
+  job (`createCourseDraft`: `POST /projects/{projectId}/courses/drafts`
+  with the file base64 as `document` or `text`, and `audience`), which
+  answers 202 with the job; once `getJob` says `completed`, its
+  `result.courseId` is a new draft course to read through and change. It
+  needs the environment's AI budget above zero (409 `AI_BUDGET_REACHED`
+  otherwise), and is what the academy's admin area offers under Courses,
+  "Draft from a document".
 
 ## Reference
 
