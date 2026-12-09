@@ -1,6 +1,6 @@
 ---
 name: monopane-own-header
-description: Put a company's own website header (its real Vue, React, Svelte or Astro component, or a rebuild of it) on a copy of Monopane's astro-academy starter, fed the academy's links by academyNav, and push a branch whose preview shows it. Use when someone wants the academy to wear their website's header or navigation bar, or pastes the "Bring your own header" prompt from the academy's admin area.
+description: Put a company's own website header (its real Vue, React, Svelte or Astro component, or a rebuild of it) on a Monopane academy, fed the academy's links by academyNav, and show it on a preview, from a copy of the astro-academy starter (push a branch) or on an academy Monopane runs from its template (commit to its source through the API). Use when someone wants the academy to wear their website's header or navigation bar, or pastes the "Bring your own header" prompt from the academy's admin area.
 license: MIT
 ---
 
@@ -23,8 +23,39 @@ and gives any header what the academy needs as data:
 }
 ```
 
-Work in the academy's own repository (a copy of the starter), with the
-company's rights to its own website code. Monopane never copies it.
+Work with the company's rights to its own website code: Monopane never
+copies it. Where the academy's code is decides how the work gets there:
+
+- **A copy of the starter** (the academy deploys from a repository): work in
+  that repository and push a branch (step 5).
+- **An academy Monopane runs from its template** (the prompt says so, with
+  the project's ID): Monopane keeps its source. Get it first, work in that
+  folder, and commit the files you changed back through the API (step 6).
+  Its dependencies and build (`package.json`, `package-lock.json`,
+  `astro.config.mjs`, `wrangler.jsonc`) stay the template's, so new versions
+  of it keep reaching the academy: add no integration and no package, and
+  rebuild the header as an Astro component (step 3, the third way). A header
+  that needs its own framework or package takes the academy home first (the
+  console's Take it home), then follows the steps for a copy.
+
+## 0. On a template: get the academy's source
+
+You need an API key of the project with `deployments:read` and
+`deployments:write` (the console's project settings, API Keys), or the
+person's admin key. The newest commit is the first in the list; its archive
+unpacks into one folder named after it.
+
+```text
+curl -s -H "Authorization: Bearer $MONOPANE_API_KEY" \
+  "https://api.monopane.io/projects/$PROJECT_ID/source/commits?limit=1"
+# -> { "data": [{ "id": "cmt_...", ... }] }: that is the parent
+curl -s -H "Authorization: Bearer $MONOPANE_API_KEY" \
+  "https://api.monopane.io/projects/$PROJECT_ID/source/commits/$PARENT/archive" | tar xz
+cd $PARENT && git init -q && git add -A && git commit -qm source && npm ci
+```
+
+The local Git repository is only there to see what you change (`git
+status`); it is never pushed anywhere.
 
 ## 1. Find out how the website is built
 
@@ -35,7 +66,7 @@ answers `site.framework`: `nuxt`, `next`, `astro`, `sveltekit`, `gatsby`,
 `webflow`, `wordpress` or `other`, with the header's links
 (`navigation`) and logo (`proposal.logoUrl`).
 
-## 2. Add Astro's integration for it
+## 2. Add Astro's integration for it (a copy of the starter)
 
 | Website | In the academy | Where its header usually is |
 | --- | --- | --- |
@@ -53,8 +84,10 @@ answers `site.framework`: `nuxt`, `next`, `astro`, `sveltekit`, `gatsby`,
 - Next: the component and what it imports (styles, icons, its logo), copied
   from the website's repository, if you can reach it. Leave out what only the
   website needs (its store, its router: use plain `<a href>` links).
-- Otherwise: rebuild it as an Astro component from the live site's markup
-  and computed styles.
+- Otherwise, and always on a template: rebuild it as an Astro component
+  (`src/components/company/CompanyHeader.astro`) from the live site's markup
+  and computed styles, with a small `<script>` for its menu button if it has
+  one.
 
 Tell the person which of the three you did.
 
@@ -70,6 +103,11 @@ import CompanyHeader from "../company/CompanyHeader.vue";
 
 <CompanyHeader client:load nav={academyNav(Astro)} />
 ```
+
+On a template, the component is `../company/CompanyHeader.astro` and takes
+no `client:load`. Change nothing else in `SiteHeader.astro`: it is the file
+of the template's that changes most, and a change there that its next
+version also makes holds that version back from every academy.
 
 In the component, render `nav.pages` (with `aria-current="page"` on the
 `current` one) in its menu or in a second row, then the account: the user's
@@ -98,3 +136,38 @@ On Monopane, a branch other than the default builds a preview with its own
 address (`list_deployments`, or `GET /projects/{projectId}/deployments`).
 Open it signed out and signed in, on a wide window and on a phone, and send
 the person its address and what you could not bring over.
+
+## 6. On a template: commit the files you changed
+
+Run the checks of step 5 (not the push), then send every file `git status`
+shows as changed, added or deleted, in one commit on top of the parent from
+step 0. `content: null` deletes a file; a binary one (an image) goes as
+`"encoding": "base64"`. Leave out what the build makes (`node_modules/`,
+`dist/`). A commit that changes the template's own files (`package.json`,
+`package-lock.json`, `astro.config.mjs`, `wrangler.jsonc`) is refused (422
+`TEMPLATE_FILE`).
+
+```text
+POST https://api.monopane.io/projects/$PROJECT_ID/source/commits
+Authorization: Bearer $MONOPANE_API_KEY
+
+{
+  "parentId": "cmt_...",
+  "message": "The company's own header",
+  "files": [
+    { "path": "src/components/blocks/SiteHeader.astro", "content": "..." },
+    { "path": "src/components/company/CompanyHeader.astro", "content": "..." },
+    { "path": "public/company-logo.svg", "content": "..." }
+  ]
+}
+```
+
+The answer is `{ commit, deployment }`: Monopane builds the commit as a
+preview (`deployment.status` goes from `queued` to `ready`; follow it with
+`GET /projects/$PROJECT_ID/deployments/$DEPLOYMENT_ID`), at
+`https://<deployment.hostname>`. A 409 `STALE_PARENT` means someone
+committed first: get the newest source again, make your change on top of
+it and commit again. A build that fails says why in its log
+(`GET .../deployments/$DEPLOYMENT_ID/log`); fix it in a new commit. Open the
+preview as in step 5 and send the person its address: nothing is live
+until they promote it.
