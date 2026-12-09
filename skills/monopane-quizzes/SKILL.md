@@ -1,6 +1,6 @@
 ---
 name: monopane-quizzes
-description: Write Monopane quiz activities (multiple_choice, multi_select, fill_in_blank, short_answer questions, explanations, a passing threshold, attempt limits, a cooldown and question pools), show them without their answers, and submit a user's answers for Monopane to grade, with @monopane/sdk. Use when creating or editing quizzes in a Monopane course, or building the page where a user takes one.
+description: Write Monopane quiz activities (multiple_choice, multi_select, fill_in_blank, short_answer questions, explanations, a passing threshold, attempt limits, a cooldown and question pools), show them without their answers, submit a user's answers for Monopane to grade, and read each question's results, with @monopane/sdk. Use when creating or editing quizzes in a Monopane course, or building the page where a user takes one.
 license: MIT
 ---
 
@@ -80,6 +80,16 @@ Three optional settings, left out unless asked for:
   completed: a user token is refused, and it skips the grading.
 - The enrollment must be `active` (422 `INVALID_STATE`); submitting needs
   `progress:write`, reading submissions `analytics:read`.
+- **Which questions need work:** `GET
+  /projects/{projectId}/activity-results/{activityId}` (`getActivityResults`,
+  `analytics:read`; on an SDK release without it, the SDK's own
+  `client.get` and that `url`) gives each question's answers right over all
+  submissions and over first attempts, its `discrimination` (null under 20
+  first attempts; under 0.1, those who did well overall got it wrong as
+  often as the rest: check the question and its answer), a choice
+  question's options as chosen, with `other` for an option renamed since,
+  and a typed answer's most common wrong answers. Results are kept by
+  question ID: a new ID starts a question afresh.
 
 ## With the SDK
 
