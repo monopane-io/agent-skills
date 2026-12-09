@@ -143,8 +143,7 @@ for (const deployment of deployments.data) {
   giving counted ones the plural forms the language has, and add the tag to
   `words.languages` in `academy.json` (`words.language` is the academy's
   own, offered always). Visitors then choose it from the list at the foot of
-  every page, or get it from their browser. Have a person who speaks the
-  language read it before the academy's people do. An academy run from a
+  every page, or get it from their browser. An academy run from a
   template offers only the languages Monopane ships
   (`PUT /projects/{projectId}/template-settings` with `words.language` and
   `words.languages`).
