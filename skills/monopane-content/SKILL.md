@@ -213,6 +213,34 @@ page.
   otherwise), and is what the academy's admin area offers under Courses,
   "Draft from a document".
 
+## In several languages
+
+A course for people who read different languages is one course with
+translations, never a copy per language: a copy splits enrollments,
+progress, assignments and reports. To translate one:
+
+1. Set the course's own `language` (`updateCourse`, `en`) if it has none.
+2. Write each item's words in the language, top down:
+   `PUT .../translations/{language}` on the course, its modules, lessons and
+   activities (the connector's `set_translation`, with `kind` and the IDs).
+   Translate words and addresses only: titles, descriptions, objectives, a
+   reading's `content`, a video's `transcript` and `url`, an
+   acknowledgement's `statement`, a lab step's `instructions`, a quiz's
+   `questions`. A quiz keeps its questions (by `id`), their number of
+   options and its right answers at the same places, as option text in the
+   language. Anything else is 422.
+3. Read it as a user would before publishing: any content read with
+   `?language=fr&drafts=true`. `listCourseTranslations`
+   (`list_translations`) says how many published items still lack the
+   language.
+4. Publish the language: `publish_translation`, or `published: true` on the
+   course's own translation sent with its words (a `PUT` replaces them). Items not translated yet show in the course's
+   own words, and `contentLanguage` on each says which.
+
+A site reads content with `language`, and sends it with a quiz's
+submission and an acknowledgement; see "A course in several languages" in
+https://monopane.io/docs/content-model.md.
+
 ## Reference
 
 - The content model guide: https://monopane.io/docs/content-model.md
