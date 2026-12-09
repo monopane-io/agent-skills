@@ -118,7 +118,9 @@ connector**, an MCP server at
 `https://api.monopane.io/projects/<project>/learn/mcp` (or at `/mcp` on
 the academy's own address when Monopane hosts it, such as
 `https://learn.acme.com/mcp`: `/catalog.json` names it as `connector.url`), which the person
-connects to their agent with a credential the academy gives them (sent as
+connects to their agent. An agent that takes a connector's address signs
+the person in on the academy (`/connect`) and needs no key; for an agent
+that takes a header, the academy gives them a credential (sent as
 `Authorization: Bearer <credential>`). With it connected:
 
 - `search_courses` and `get_course` find a course and show its outline,
