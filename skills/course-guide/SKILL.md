@@ -10,8 +10,9 @@ An academy built on Monopane (the starter, or any site that does the same)
 publishes its catalogue in two files on its own address:
 
 - `/catalog.json`: every published course and learning path, with its
-  address, description, tags, length, level, whether it is paid and the
-  courses to complete before it (`prerequisites`, by slug, in order).
+  address, description, tags, length, level, whether it is paid, the
+  courses to complete before it (`prerequisites`, by slug, in order) and
+  the languages it can be read in (`languages`, its own first).
 - `/llms.txt`: the same list as text, for reading straight into a prompt.
 - `/search.json?q=<words>`: the courses and paths that match the words, best
   first, in the same shapes, each course with the lessons where the words
@@ -44,7 +45,9 @@ Academy: https://academy.example.com
    with its length and level when the catalogue gives them, and link its
    `url`.
 4. Say when a course is `paid`: it is bought on its page before it can be
-   taken.
+   taken. Name the languages a course can be read in (its `languages`) when
+   there is more than one, or when the person has said which language they
+   want; prefer a course in their language.
 5. A course with `prerequisites` opens only once those are completed. When
    the person has not done them, recommend the first of them before the
    course itself, and say that the course comes after it. With the user
