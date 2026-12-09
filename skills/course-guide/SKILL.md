@@ -115,7 +115,9 @@ for (const path of catalog.paths.filter((entry) => best && entry.courses.include
 Taking a course, recording progress and earning a certificate need the
 person's own account at the academy. An academy can offer its **user
 connector**, an MCP server at
-`https://api.monopane.io/projects/<project>/learn/mcp`, which the person
+`https://api.monopane.io/projects/<project>/learn/mcp` (or at `/mcp` on
+the academy's own address when Monopane hosts it, such as
+`https://learn.acme.com/mcp`: `/catalog.json` names it as `connector.url`), which the person
 connects to their agent with a credential the academy gives them (sent as
 `Authorization: Bearer <credential>`). With it connected:
 

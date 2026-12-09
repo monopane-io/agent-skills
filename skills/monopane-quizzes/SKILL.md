@@ -1,6 +1,6 @@
 ---
 name: monopane-quizzes
-description: Write Monopane quiz activities (multiple_choice, multi_select, fill_in_blank, short_answer questions, explanations, a passing threshold, attempt limits, a cooldown and question pools), show them without their answers, submit a user's answers for Monopane to grade, and read each question's results, with @monopane/sdk. Use when creating or editing quizzes in a Monopane course, or building the page where a user takes one.
+description: Write Monopane quiz activities (multiple_choice, multi_select, fill_in_blank, short_answer, matching, ordering and numeric questions, a picture on a question, explanations, a passing threshold, attempt limits, a cooldown and question pools), show them without their answers, submit a user's answers for Monopane to grade, and read each question's results, with @monopane/sdk. Use when creating or editing quizzes in a Monopane course, or building the page where a user takes one.
 license: MIT
 ---
 
@@ -25,6 +25,15 @@ the result once they have submitted:
 | `multi_select` | `options`, `correctAnswers` | exactly those, no more, no fewer |
 | `fill_in_blank` | `acceptedAnswers` | equals one of them |
 | `short_answer` | `acceptedPatterns`, `match` | contains one of them (`match: "contains"`, the default), or is one of them (`match: "exact"`) |
+| `matching` | `pairs` (2 to 10) of `prompt` and `match`, up to 5 `distractors` | every prompt is paired with its own match |
+| `ordering` | `items` (2 to 10), in the right order | the items are in that order |
+| `numeric` | `correctValue`, `tolerance` (0 when left out), optional `unit` | the number is within `tolerance` of `correctValue` |
+
+True or false is a `multiple_choice` with the options `True` and `False`.
+Prompts, matches and distractors, and an ordering's items, may not repeat.
+Any question may have a picture above it: `imageUrl` (https, or a picture
+uploaded to the lesson with `purpose: "lesson"`) with `imageAlt`, what it
+shows, which is required with it.
 
 Letter case is ignored, and, except for a `contains` short answer, spaces at
 either end. Every question weighs the same; an unanswered one is wrong.
@@ -55,10 +64,19 @@ Three optional settings, left out unless asked for:
 - **Never send the answer keys to a browser.** Reading a quiz with an API
   key returns them. On a site's server, read it with `query: { answers:
   "omit" }` (`getActivity`, `listActivities`). A user token never gets them.
+  A `matching` question then comes as `prompts` and shuffled `options`, an
+  `ordering` question's `items` shuffled (never in the right order), and a
+  `numeric` one without `correctValue` and `tolerance`. Show matching as one
+  select per prompt and ordering as a select of position per item, which
+  work by keyboard; never by dragging alone.
 - **Grading is Monopane's.** Submit with `createSubmission` to the user's
   enrollment: `activityId` and one answer per question, each with its
-  `questionId` and `type`; `multi_select` sends `answers` (a list), every
-  other type `answer`. The reply has `score` (0 to 1), `passed`,
+  `questionId` and `type`; `multi_select` sends `answers` (a list),
+  `matching` sends `matches` (a list of `{ prompt, match }`), `ordering`
+  sends `order` (the items in the user's order), every other type `answer`.
+  A `numeric` answer is the number as typed: a sign, digits and one `.` or
+  `,` as the decimal mark, no thousands separators ("1,5" is 1.5); say so
+  next to the box. The reply has `score` (0 to 1), `passed`,
   `attemptNumber` and `results` (which questions were right, with each
   `explanation`), never the correct answers, so it can be shown as it is.
   Explanations are left out by `answers: "omit"` too.
