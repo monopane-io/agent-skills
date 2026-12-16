@@ -246,7 +246,7 @@ progress, assignments and reports. To translate one:
    Or have Monopane draft every item not translated yet with AI, in a job:
    `translateCourse` (`POST .../courses/{courseId}/languages/{language}/translate`,
    the connector's `translate_course`). It keeps what is translated already
-   and leaves the language a draft; it needs the environment's AI budget
+   and leaves the language a draft (409 `TRANSLATION_RUNNING` while a job for it runs; `skipped` also counts items left when the budget ran out, and running it again translates them); it needs the environment's AI budget
    above zero (409 `AI_BUDGET_REACHED`) and a language not published yet
    (409 `LANGUAGE_PUBLISHED`).
 3. Read it as a user would before publishing: any content read with
