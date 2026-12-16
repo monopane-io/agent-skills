@@ -64,7 +64,10 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   (`reorderModules`, `reorderLessons`, `reorderActivities`). Lesson
   positions run across the whole course, modules included.
 - **Activity `config` depends on `type`**, and the API checks it:
-  `reading` takes `content` (Markdown, up to 100,000 characters) and
+  `reading` takes `content` (Markdown, up to 100,000 characters: a
+  callout of a kind starts `> [!TIP]` (or `NOTE`, `IMPORTANT`, `WARNING`,
+  `CAUTION`), a block of code names its file as ```` ```ts title="src/app.ts" ````,
+  and `![what it shows](url "Caption")` alone on a line has a caption) and
   `estimatedMinutes`; `video` and `external_link` take an `https` `url`
   (a link with `buttonLabel`, such as "Make your own copy", and an `https`
   `imageUrl` shows as a card with a button: a template to copy); `embed`
