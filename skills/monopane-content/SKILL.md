@@ -29,9 +29,13 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   one request: `POST /projects/{projectId}/courses/{courseId}/publish`
   (archived items stay archived). `GET .../courses/{courseId}/drafts` counts
   what is still a draft, activities included, and `GET .../checks`
-  (`check_course`) lists what would stop or weaken publishing: drafts, no
-  description or cover, an empty reading, a SCORM activity with no package,
-  and each language's items not translated or changed since. `archived`
+  (`check_course`) says whether it is `ready` and lists `findings`, each
+  with a `severity`. Do not publish while `ready` is false: an `error` (no
+  lesson, a lesson with no activity, a module not published holding
+  published lessons, an empty reading, a SCORM activity with no package)
+  stops it. A `warning` (drafts, no description or cover, a quiz everyone
+  passes, each language's items not translated or changed since) weakens
+  it; tell the person. `archived`
   hides an item the way `draft` does.
 - **A project may ask for approval before publishing** (`contentApproval` on
   the project). Then an agent, a key, a partner or a member changes only
