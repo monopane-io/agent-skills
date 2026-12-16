@@ -138,7 +138,10 @@ git switch -c own-header && git push -u origin own-header
 ```
 
 On Monopane, a branch other than the default builds a preview with its own
-address (`list_deployments`, or `GET /projects/{projectId}/deployments`).
+address (`list_deployments`, or `GET /projects/{projectId}/deployments`). If
+your client offers MCP events, subscribe to `deployment.ready` with
+`project_id` now and wait for the event whose `commitSha` is the pushed
+commit's; after 15 minutes without one, read its status. Otherwise poll.
 Open it signed out and signed in, on a wide window and on a phone, and send
 the person its address and what you could not bring over.
 

@@ -53,7 +53,12 @@ own address. The repository needs no workflow, deploy script or secret.
    `building`, `uploading` and `ready`, or ends `failed` with
    `statusReason`; the build log is
    `GET /projects/{projectId}/deployments/{deploymentId}/log`. The site is
-   then at the project's `address.url`.
+   then at the project's `address.url`. If your client offers MCP events,
+   subscribe to `deployment.ready` with `project_id` now and wait
+   for the event whose `deploymentId` is the deployment's, instead of polling;
+   a failed deployment sends no event, so after 15 minutes without one, read
+   the deployment's status. Without events (claude.ai connectors, older
+   clients), poll as above.
 
 ```js
 import { client, getProject, listDeployments } from "@monopane/sdk";
