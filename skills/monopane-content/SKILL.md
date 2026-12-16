@@ -30,6 +30,12 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   (archived items stay archived). `GET .../courses/{courseId}/drafts` counts
   what is still a draft, activities included. `archived` hides an item the
   way `draft` does.
+- **A project may ask for approval before publishing** (`contentApproval` on
+  the project). Then an agent, a key, a partner or a member changes only
+  drafts: publishing, and any change to what is published or in review, is
+  403 `APPROVAL_REQUIRED`. Submit a draft with `status: "in_review"` (and
+  withdraw it with `draft`); an owner or admin publishes it. Over the MCP
+  connector nobody approves while approval is on.
 - **Completion counts published content only.** An enrollment completes when
   the user has completed every published activity in a published lesson (in
   a published module). A course with no published activity never completes.
