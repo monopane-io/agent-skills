@@ -15,6 +15,7 @@ setup.
 | [`monopane-quizzes`](skills/monopane-quizzes/SKILL.md) | Writing quizzes, keeping their answers out of the browser, and submitting answers for grading |
 | [`monopane-starter`](skills/monopane-starter/SKILL.md) | Deploying the academy starter to monopane.dev and changing a copy of it |
 | [`monopane-own-header`](skills/monopane-own-header/SKILL.md) | Putting the company's own website header on the academy (a copy of the starter, or one Monopane runs from its template), fed by `academyNav` |
+| [`hand-in-assistant`](skills/hand-in-assistant/SKILL.md) | A teaching assistant for an instructor: follows the work handed in for a course, drafts feedback and a grade, and grades only once the instructor says yes |
 | [`course-guide`](skills/course-guide/SKILL.md) | A template for your academy's own skill: recommends one or two courses from its `/catalog.json`, and teaches one through its user connector |
 
 ## Install
