@@ -234,6 +234,12 @@ progress, assignments and reports. To translate one:
    `questions`. A quiz keeps its questions (by `id`), their number of
    options and its right answers at the same places, as option text in the
    language. Anything else is 422.
+   Or have Monopane draft every item not translated yet with AI, in a job:
+   `translateCourse` (`POST .../courses/{courseId}/languages/{language}/translate`,
+   the connector's `translate_course`). It keeps what is translated already
+   and leaves the language a draft; it needs the environment's AI budget
+   above zero (409 `AI_BUDGET_REACHED`) and a language not published yet
+   (409 `LANGUAGE_PUBLISHED`).
 3. Read it as a user would before publishing: any content read with
    `?language=fr&drafts=true`. `listCourseTranslations`
    (`list_translations`) says how many published items still lack the
