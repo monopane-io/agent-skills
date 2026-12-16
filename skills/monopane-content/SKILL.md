@@ -28,8 +28,11 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   appears half-built, or publish a whole course and every draft in it in
   one request: `POST /projects/{projectId}/courses/{courseId}/publish`
   (archived items stay archived). `GET .../courses/{courseId}/drafts` counts
-  what is still a draft, activities included. `archived` hides an item the
-  way `draft` does.
+  what is still a draft, activities included, and `GET .../checks`
+  (`check_course`) lists what would stop or weaken publishing: drafts, no
+  description or cover, an empty reading, a SCORM activity with no package,
+  and each language's items not translated or changed since. `archived`
+  hides an item the way `draft` does.
 - **A project may ask for approval before publishing** (`contentApproval` on
   the project). Then an agent, a key, a partner or a member changes only
   drafts: publishing, and any change to what is published or in review, is
@@ -249,7 +252,8 @@ progress, assignments and reports. To translate one:
 3. Read it as a user would before publishing: any content read with
    `?language=fr&drafts=true`. `listCourseTranslations`
    (`list_translations`) says how many published items still lack the
-   language.
+   language; `check_course` names each item not translated, or changed
+   since it was.
 4. Publish the language: `publish_translation`, or `published: true` on the
    course's own translation sent with its words (a `PUT` replaces them). Items not translated yet show in the course's
    own words, and `contentLanguage` on each says which.
