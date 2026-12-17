@@ -216,6 +216,8 @@ page.
 
 ## Before you build
 
+- Before writing course text, read the project (`get_project`, or the SDK's
+  `getProject`) and follow its `writingInstructions` when it is set.
 - Ask what the course is for and who takes it, then propose an outline
   (modules only if there are more than a handful of lessons) before
   creating anything.
