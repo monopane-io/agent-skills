@@ -7,8 +7,8 @@ license: MIT
 # Bring your own header
 
 Monopane's academy starter (https://github.com/monopane-io/astro-academy)
-chooses its header in one place, `src/components/blocks/SiteHeader.astro`,
-and gives any header what the academy needs as data:
+chooses its header in one place, the `SiteHeader` import of
+`src/layouts/Base.astro`, and gives any header what the academy needs as data:
 `academyNav(Astro)` from `src/lib/academy-nav.ts`.
 
 ```text
@@ -98,21 +98,29 @@ Tell the person which of the three you did.
 
 ## 4. Render it with academyNav
 
-Replace the body of `src/components/blocks/SiteHeader.astro`:
+Make `src/components/company/Header.astro`:
 
 ```text
 ---
 import { academyNav } from "../../lib/academy-nav";
-import CompanyHeader from "../company/CompanyHeader.vue";
+import CompanyHeader from "./CompanyHeader.vue";
 ---
 
 <CompanyHeader client:load nav={academyNav(Astro)} />
 ```
 
-On a template, the component is `../company/CompanyHeader.astro` and takes
-no `client:load`. Change nothing else in `SiteHeader.astro`: it is the file
-of the template's that changes most, and a change there that its next
-version also makes holds that version back from every academy.
+On a template, the component is `./CompanyHeader.astro` and takes no
+`client:load`. Then point the `SiteHeader` import of `src/layouts/Base.astro`
+at it, and change nothing else there:
+
+```text
+import SiteHeader from "../components/company/Header.astro";
+```
+
+Leave `src/components/blocks/SiteHeader.astro` as it is: it is the file of
+the template's that changes most, and on a template an edit to it conflicts
+with every new version that changes it, which holds the academy on its
+version.
 
 In the component, render `nav.pages` (with `aria-current="page"` on the
 `current` one) in its menu or in a second row, then the account: the user's
@@ -163,7 +171,8 @@ Authorization: Bearer $MONOPANE_API_KEY
   "parentId": "cmt_...",
   "message": "The company's own header",
   "files": [
-    { "path": "src/components/blocks/SiteHeader.astro", "content": "..." },
+    { "path": "src/layouts/Base.astro", "content": "..." },
+    { "path": "src/components/company/Header.astro", "content": "..." },
     { "path": "src/components/company/CompanyHeader.astro", "content": "..." },
     { "path": "public/company-logo.svg", "content": "..." }
   ]
