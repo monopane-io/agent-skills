@@ -83,7 +83,8 @@ for (const deployment of deployments.data) {
 
 - A new academy has no courses and says so. Offer to write a first one (the
   `monopane-content` skill), or the person writes it at `/admin` on the
-  site, signed in with their Monopane account.
+  site, signed in with their Monopane account ("Sign in with a Monopane
+  account instead" on the page that opens).
 - On monopane.dev, production signs people in with a link Monopane emails
   them (`AUTH_MODE` `magic-link`) from the first deployment; previews keep
   demo sign-in, where anyone signs in as anyone. If the people taking the
