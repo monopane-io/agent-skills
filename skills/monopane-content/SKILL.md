@@ -37,6 +37,13 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   passes, each language's items not translated or changed since) weakens
   it; tell the person. `archived`
   hides an item the way `draft` does.
+- **Say what you wrote a lesson from.** When a lesson comes from public pages
+  (help pages, release notes, a policy), name them:
+  `set_lesson_sources`, or `PUT /projects/{projectId}/lessons/{lessonId}/sources`
+  with `{ "urls": [...] }`, at most 10. Monopane reads them again once a week,
+  and when one changes in a way that makes the lesson wrong, a person is shown
+  what to change. A page behind a sign-in or drawn by a script cannot be
+  read: its `problem` says so.
 - **A project may ask for approval before publishing** (`contentApproval` on
   the project). Then an agent, a key, a partner or a member changes only
   drafts: publishing, and any change to what is published or in review, is
