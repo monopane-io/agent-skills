@@ -110,11 +110,12 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   to grade with written feedback: `instructions` (Markdown), `text` and
   `files` (both true unless set), `maxScore` with `passMark` or neither, and
   `reviewers` (accounts or local admins who can grade); a pass completes it
-  (see https://monopane.io/docs/hand-ins.md). Monopane stores addresses, not
-  videos: a video is hosted elsewhere. The files it keeps are SCORM packages
-  and the pictures and PDFs of courses (a course's cover, a reading's
-  picture), uploaded with `createUpload`, a `PUT` and `completeUpload` (see
-  "Pictures and PDFs" in https://monopane.io/docs/content-model.md).
+  (see https://monopane.io/docs/hand-ins.md). A `video`'s `url`
+  is a video host's page, a file elsewhere, or an MP4 (H.264, up to 500 MB)
+  kept by Monopane. It also keeps SCORM packages and the pictures and PDFs of
+  courses (a course's cover, a reading's picture). A picture, PDF or video is
+  uploaded with `createUpload`, a `PUT` and `completeUpload` (see "Pictures,
+  PDFs and videos" in https://monopane.io/docs/content-model.md).
 - **Lessons can open over time.** A lesson or module may have
   `releaseAfterDays` (1 to 3650 days after the user enrolls) or
   `releaseDate` (`2027-01-12`: the start of that day, UTC; or a time with a

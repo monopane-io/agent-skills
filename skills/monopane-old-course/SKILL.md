@@ -234,10 +234,11 @@ says where it comes from, and the report is made from that:
   as a question's `imageUrl` (with its `imageAlt`). PNG, JPEG, GIF, WebP, AVIF
   and PDF are taken; convert a copy of any other kind, such as BMP or SVG, to
   PNG in `$REBUILD`, give its path from there, and say so in `written`.
-- **Videos and sound**: Monopane keeps addresses, not videos. List every video
-  file the course holds. Convert a copy of an `.flv` to MP4 with `ffmpeg`; the
-  person puts each on their own video host and gives you its `https` address
-  for a `video` activity, with the transcript. Until then it is left out. Narration becomes text in a reading.
+- **Videos and sound**: List every video file the course holds. Convert a copy
+  of an `.flv` to an MP4 with H.264 video and AAC sound with `ffmpeg`. The
+  person adds each to its lesson as a `video` activity in the academy's admin
+  area, which takes the file (up to 500 MB) or an `https` address, with the
+  transcript. Until then it is left out. Narration becomes text in a reading.
 
 This makes the draft and writes `$REBUILD/report.md`. Save it as
 `$REBUILD/rebuild.mjs`, never in the old folder, and run it with `node`
