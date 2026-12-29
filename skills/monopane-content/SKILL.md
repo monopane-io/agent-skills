@@ -35,7 +35,11 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   published lessons, an empty reading, a SCORM activity with no package)
   stops it. A `warning` (drafts, no description or cover, a quiz everyone
   passes, each language's items not translated or changed since) weakens
-  it; tell the person. `archived`
+  it; tell the person. Before people take a course, offer to rehearse it
+  (`rehearse_course`, or `POST .../rehearsals`): AI readers take its quizzes
+  and say which questions the course never answers, which have two right
+  answers, which can be guessed and which terms come unexplained. Say about
+  what it costs first; its findings are advice. `archived`
   hides an item the way `draft` does.
 - **Say what you wrote a lesson from.** When a lesson comes from public pages
   (help pages, release notes, a policy), name them:
