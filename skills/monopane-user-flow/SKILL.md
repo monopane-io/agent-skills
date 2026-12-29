@@ -53,7 +53,8 @@ create the user (your own ID as externalId)
 - **Completion is automatic.** Do not compute it yourself: when the last
   published activity is completed the enrollment becomes `completed`.
   `listUserEnrollments` with `include: "progress"` gives `{ completed, total }`
-  for a progress bar.
+  for a progress bar, `started` (any activity opened or done) and
+  `onlyActivityType` (the type of a course's one activity, else null).
 - A paid course (one with an active offer) enrolls only a user who has paid
   (402 `PAYMENT_REQUIRED`), unless the call sends `grant: true` to give it
   away on purpose, or the user redeems an access code a company was given
@@ -185,7 +186,7 @@ const { data: mine } = await listUserEnrollments({
 	path: { projectId, userId: user.id },
 	query: { include: "progress" },
 });
-console.log(mine.data[0].progress); // { completed: 1, total: 1 }
+console.log(mine.data[0].progress.completed); // 1
 
 const { data: credential } = await createCredential({
 	throwOnError: true,
