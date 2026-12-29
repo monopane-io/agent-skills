@@ -10,6 +10,7 @@ setup.
 | Skill | What it covers |
 | --- | --- |
 | [`monopane-content`](skills/monopane-content/SKILL.md) | Modelling a course: courses, modules, lessons and activities, their order, and publishing |
+| [`monopane-old-course`](skills/monopane-old-course/SKILL.md) | Rebuilding an old Flash or SCORM course from its files as a draft course, with a report of what was taken from the original, what the agent wrote and what was left out |
 | [`monopane-user-flow`](skills/monopane-user-flow/SKILL.md) | Users, enrollments, progress, completion and credentials; keeping the API key on a server and giving the browser a user token |
 | [`monopane-quizzes`](skills/monopane-quizzes/SKILL.md) | Writing quizzes, keeping their answers out of the browser, and submitting answers for grading |
 | [`monopane-starter`](skills/monopane-starter/SKILL.md) | Deploying the academy starter to monopane.dev and changing a copy of it |

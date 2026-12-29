@@ -246,6 +246,8 @@ page.
   needs the environment's AI budget above zero (409 `AI_BUDGET_REACHED`
   otherwise), and is what the academy's admin area offers under Courses,
   "Draft from a document".
+- An old Flash course, or a SCORM course whose source is lost, is rebuilt
+  from its files: the `monopane-old-course` skill.
 
 ## In several languages
 
