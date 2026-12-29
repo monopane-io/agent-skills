@@ -1,6 +1,6 @@
 ---
 name: monopane-own-header
-description: Put a company's own website header (its real Vue, React, Svelte or Astro component, or a rebuild of it) on a Monopane academy, fed the academy's links by academyNav, and show it on a preview, from a copy of the astro-academy starter (push a branch) or on an academy Monopane runs from its template (commit to its source through the API). Use when someone wants the academy to wear their website's header or navigation bar, or pastes the "Bring your own header" prompt from the academy's admin area.
+description: For a coding agent working in a repository, not a chat. Put a company's own website header (its real Vue, React, Svelte or Astro component, or a rebuild of it) on a Monopane academy, fed the academy's links by academyNav, and show it on a preview, from a copy of the astro-academy starter (push a branch) or on an academy Monopane runs from its template (commit to its source through the API). Use when someone wants the academy to wear their website's header or navigation bar, or pastes the "Bring your own header" prompt from the academy's admin area.
 license: MIT
 ---
 

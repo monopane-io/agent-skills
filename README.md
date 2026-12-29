@@ -41,6 +41,13 @@ npx skills add monopane-io/agent-skills
 
 To update, run the same command again (or `claude plugin update monopane@monopane`).
 
+## From the connector
+
+The Monopane MCP server (`https://mcp.monopane.io/mcp`) serves the same
+skills to a client that takes skills over MCP (protocol revision 2026-07-28,
+the `io.modelcontextprotocol/skills` extension): with it connected, there is
+nothing to install.
+
 ## Connecting the agent to a project
 
 The skills describe how Monopane works; they do not connect the agent to a

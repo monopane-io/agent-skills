@@ -1,6 +1,6 @@
 ---
 name: monopane-starter
-description: Deploy Monopane's academy starter (an Astro site with a course catalogue, lesson player, quizzes, progress and certificates) to monopane.dev from the person's own GitHub repository, follow its deployments, and change a copy of it. Use when someone wants a site for the people taking their Monopane courses, asks to deploy or host one, or is working in a copy of the astro-academy starter.
+description: For a coding agent working in a repository, not a chat. Deploy Monopane's academy starter (an Astro site with a course catalogue, lesson player, quizzes, progress and certificates) to monopane.dev from the person's own GitHub repository, follow its deployments, and change a copy of it. Use when someone wants a site for the people taking their Monopane courses, asks to deploy or host one, or is working in a copy of the astro-academy starter.
 license: MIT
 ---
 

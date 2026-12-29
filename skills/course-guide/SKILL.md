@@ -1,6 +1,6 @@
 ---
 name: course-guide
-description: Recommend one or two courses or learning paths from an academy's published catalogue (its /catalog.json or /llms.txt) for what a person says they want to learn, and, once the person has connected the academy's user connector, teach the chosen course lesson by lesson. Use when someone asks what to learn at an academy, which course to take next, or to be taught a course there. A template: copy it into your own academy's skill and set its address.
+description: Recommend one or two courses or learning paths from an academy's published catalogue (its /catalog.json or /llms.txt) for what a person says they want to learn, and, once the person has connected the academy's user connector, teach the chosen course lesson by lesson. Use when someone asks what to learn at an academy, which course to take next, or to be taught a course there. A template, to copy into your own academy's skill with its address set.
 license: MIT
 ---
 
