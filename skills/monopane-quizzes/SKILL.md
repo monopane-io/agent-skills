@@ -1,6 +1,6 @@
 ---
 name: monopane-quizzes
-description: Write Monopane quiz activities (multiple_choice, multi_select, fill_in_blank, short_answer, matching, ordering and numeric questions, a picture on a question, explanations, a passing threshold, attempt limits, a cooldown and question pools), show them without their answers, submit a user's answers for Monopane to grade, and read each question's results, with @monopane/sdk. Use when creating or editing quizzes in a Monopane course, or building the page where a user takes one.
+description: Write Monopane quiz activities (multiple_choice, multi_select, fill_in_blank, short_answer, matching, ordering and numeric questions, a picture on a question, explanations, a passing threshold, attempt limits, a cooldown and question pools), show them without their answers, submit a user's answers for Monopane to grade, and read each question's results, with the Monopane connector's tools or @monopane/sdk. Use when creating or editing quizzes in a Monopane course, or building the page where a user takes one.
 license: MIT
 ---
 
@@ -58,6 +58,23 @@ Three optional settings, left out unless asked for:
   `Retry-After`). A pass is never followed by a wait.
 - `drawCount`: each attempt serves that many questions drawn at random (at
   least two questions in the quiz, and no fewer than `drawCount`).
+
+## With the connector
+
+In a chat with the Monopane connector, write the quiz with its tools; no
+code is needed.
+
+- `create_activity` with `type: "quiz"` makes a draft. `config` is the
+  object above as a JSON string.
+- `update_activity` with `status: "published"` publishes it. Its lesson and
+  course must be published too before anyone can take it.
+- `update_activity` **replaces the whole `config`**. To change a quiz, read
+  it with `get_activity` first, change what is asked, and send every question
+  and setting back. Keep each question's `id`: results are kept by it.
+- `get_activity` returns the answer keys. Never show them to someone who is
+  going to take the quiz.
+- `get_activity_results` with `type: "quiz"` and no `activity_id` lists
+  the quizzes; with an `activity_id`, it gives each question's results.
 
 ## Rules that matter
 

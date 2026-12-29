@@ -1,6 +1,6 @@
 ---
 name: course-guide
-description: Recommend one or two courses or learning paths from an academy's published catalogue (its /catalog.json or /llms.txt) for what a person says they want to learn, and, once the person has connected the academy's user connector, teach the chosen course lesson by lesson. Use when someone asks what to learn at an academy, which course to take next, or to be taught a course there. A template, to copy into your own academy's skill with its address set.
+description: A template for making an academy's own skill, not for use as it is. Copy it and set the academy's address, and the copy recommends courses and learning paths from the academy's published catalogue (its /catalog.json or /llms.txt) and teaches the chosen course through its user connector. Use when making such a skill for an academy.
 license: MIT
 ---
 
@@ -23,12 +23,15 @@ person asking.
 
 **To make this your academy's skill**, copy this folder, rename it (for
 example `acme-academy-guide`), change `name` and `description` above to name
-your academy, and set the address below. The people who take your courses install it like any
-other skill.
+your academy and say when to use it, and set the address below. The people
+who take your courses install it like any other skill.
 
 ```text
 Academy: https://academy.example.com
 ```
+
+While that address is still `academy.example.com`, this is the template and
+no academy's: ask for the academy's address, and never fetch that one.
 
 ## Recommending
 
