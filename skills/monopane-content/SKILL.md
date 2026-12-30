@@ -245,7 +245,8 @@ page.
   with the file base64 as `document` or `text`, and `audience`), which
   answers 202 with the job; once `getJob` says `completed`, its
   `result.courseId` is a new draft course to read through and change. It
-  needs the environment's AI budget above zero (409 `AI_BUDGET_REACHED`
+  needs the organization's included AI or the environment's AI budget above
+  zero (409 `AI_BUDGET_REACHED`
   otherwise), and is what the academy's admin area offers under Courses,
   "Draft from a document".
 - An old Flash course, or a SCORM course whose source is lost, is rebuilt
@@ -270,8 +271,8 @@ progress, assignments and reports. To translate one:
    Or have Monopane draft every item not translated yet with AI, in a job:
    `translateCourse` (`POST .../courses/{courseId}/languages/{language}/translate`,
    the connector's `translate_course`). It keeps what is translated already
-   and leaves the language a draft (409 `TRANSLATION_RUNNING` while a job for it runs; `skipped` also counts items left when the budget ran out, and running it again translates them); it needs the environment's AI budget
-   above zero (409 `AI_BUDGET_REACHED`) and a language not published yet
+   and leaves the language a draft (409 `TRANSLATION_RUNNING` while a job for it runs; `skipped` also counts items left when the budget ran out, and running it again translates them); it needs the organization's
+   included AI or the environment's AI budget above zero (409 `AI_BUDGET_REACHED`) and a language not published yet
    (409 `LANGUAGE_PUBLISHED`).
 3. Read it as a user would before publishing: any content read with
    `?language=fr&drafts=true`. `listCourseTranslations`
