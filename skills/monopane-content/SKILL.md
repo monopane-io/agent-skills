@@ -94,7 +94,9 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   person's own product: `mode: "check"` with 1 to 20 `steps` (`id`, `title`,
   Markdown `instructions`, and a public `https` `checkUrl` on their backend,
   which Monopane asks, signed, whether the user did the step) and optional
-  `sequential`, or `mode: "embed"` with a lab provider's `embedUrl`. Checks
+  `sequential`, `mode: "embed"` with a lab provider's `embedUrl`, or
+  `mode: "lti"` with the `providerId` of a registered lab provider and the
+  lab's `launchUrl` there: it opens signed in and sends its score back. Checks
   are signed with the environment's check secret, which an owner or admin
   makes (see https://monopane.io/docs/labs.md). `practice` is a task on the
   person's own site, graded by their own backend: `url` (`https`, where the
