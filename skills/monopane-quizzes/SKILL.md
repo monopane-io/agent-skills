@@ -52,7 +52,9 @@ they give the answers away.
 Three optional settings, left out unless asked for:
 
 - `maxAttempts` (1 to 100): submissions allowed per enrollment; the next is
-  refused with 409 `ATTEMPTS_EXHAUSTED`.
+  refused with 409 `ATTEMPTS_EXHAUSTED`. A submission with no `attemptId`, sent
+  again after a lost answer, uses another attempt unless it carries an
+  `Idempotency-Key` header.
 - `cooldownMinutes` (0 to 10,080): the wait after a failed submission; one
   sent sooner is refused with 429 `QUIZ_COOLDOWN` (`details.retryAt`,
   `Retry-After`). A pass is never followed by a wait.
