@@ -48,7 +48,8 @@ create the user (your own ID as externalId)
 - One enrollment per user and course: enrolling again is 409. Look it up
   with `listUserEnrollments` first when unsure.
 - One progress record per enrollment and activity: make it when the user
-  opens the activity (`createProgress`), then `updateProgress` its `status`.
+  opens the activity (`createProgress`), then `updateProgress` its `status`;
+  or make it done in one call, with `status: "completed"` on `createProgress`.
   A second `createProgress` for the same activity is 409.
 - **Completion is automatic.** Do not compute it yourself: when the last
   published activity is completed the enrollment becomes `completed`.
@@ -100,7 +101,6 @@ import {
 	updateActivity,
 	updateCourse,
 	updateLesson,
-	updateProgress,
 	verifyCredential,
 } from "@monopane/sdk";
 
@@ -153,17 +153,11 @@ passed per call; a page would call `client.setConfig` with it once):
 ```js
 const asUser = { auth: session.token };
 const { data: activities } = await listActivities({ ...asUser, throwOnError: true, path: inLesson });
-const { data: record } = await createProgress({
+await createProgress({
 	...asUser,
 	throwOnError: true,
 	path: { projectId, enrollmentId: enrollment.id },
-	body: { activityId: activities.data[0].id },
-});
-await updateProgress({
-	...asUser,
-	throwOnError: true,
-	path: { projectId, enrollmentId: enrollment.id, progressId: record.id },
-	body: { status: "completed" },
+	body: { activityId: activities.data[0].id, status: "completed" },
 });
 
 // A user token cannot list other users.
