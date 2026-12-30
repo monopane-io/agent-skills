@@ -128,8 +128,8 @@ for (const deployment of deployments.data) {
   header is inset and rounded), and changes nothing. In `academy.json`,
   `header.style` and `navigation` set the academy's own header.
   Pages compose components (`src/components/ui`), blocks
-  (`src/components/blocks`) and layouts (`src/layouts`); `npm run dev` and
-  `/design` shows them all.
+  (`src/components/blocks`) and layouts (`src/layouts`); "The pieces" in
+  `DESIGN.md` names them all, and `/design` shows most of them under `npm run dev`.
 - Page files are markup. What a page does lives in `src/lib/pages.ts`, and
   the admin area's in `src/lib/admin/`. The site's API key is read on the
   server only; `npm run test:build` fails if it reaches what is sent to
