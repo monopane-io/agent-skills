@@ -100,8 +100,9 @@ for (const deployment of deployments.data) {
   with links to the lessons it used, and never answers a quiz they have
   open. It is off until an owner or admin turns it on (the admin area's
   Settings, AI tutor; or `PUT /projects/{projectId}/tutor-settings` with
-  `{ "enabled": true }`) and the project has a monthly AI budget, which the
-  person sets in the console since every answer costs:
+  `{ "enabled": true }`) and the project has a monthly AI budget, which an
+  owner or admin sets themselves, since every answer costs (the admin area's
+  Settings, AI budget, or the console):
   https://monopane.io/docs/tutor.md
 
 ## Changing a copy of the starter

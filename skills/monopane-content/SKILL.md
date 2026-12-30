@@ -49,7 +49,8 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   what to change. A page behind a sign-in or drawn by a script cannot be
   read: its `problem` says so.
 - **A project may ask for approval before publishing** (`contentApproval` on
-  the project). Then an agent, a key, a partner or a member changes only
+  the project, turned on by an owner or admin in the academy's admin area,
+  Settings, Approval, or the console). Then an agent, a key, a partner or a member changes only
   drafts: publishing, and any change to what is published or in review, is
   403 `APPROVAL_REQUIRED`. Submit a draft with `status: "in_review"` (and
   withdraw it with `draft`); an owner or admin publishes it. Over the MCP
