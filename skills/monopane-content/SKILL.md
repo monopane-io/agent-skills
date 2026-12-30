@@ -106,7 +106,8 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   set time in the person's own meeting tool: `description` (Markdown) and
   `emails` (default true); its times are sessions scheduled under it
   (`createLiveSession`: `startsAt`, `timeZone`, `durationMinutes`,
-  `capacity`, an `https` `joinUrl` or a `location`), users register for
+  `capacity`, an `https` `joinUrl` or a `location`, or `meetingProvider:
+  "zoom"` when a Zoom account is connected), users register for
   one, and attendance the academy marks completes it (see
   https://monopane.io/docs/live-sessions.md). `hand_in` is work a user hands
   in on the academy's site (text, files or both) for someone at the academy
