@@ -238,7 +238,7 @@ says where it comes from, and the report is made from that:
   of an `.flv` to an MP4 with H.264 video and AAC sound with `ffmpeg`. The
   person adds each to its lesson as a `video` activity in the academy's admin
   area, which takes the file (up to 500 MB) or an `https` address, with the
-  transcript. Until then it is left out. Narration becomes text in a reading.
+  transcript and captions (a `.vtt` file). Until then it is left out. Narration becomes text in a reading.
 
 This makes the draft and writes `$REBUILD/report.md`. Save it as
 `$REBUILD/rebuild.mjs`, never in the old folder, and run it with `node`
