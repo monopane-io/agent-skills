@@ -151,6 +151,12 @@ that takes a header, the site gives them a credential (sent as
   person is not enrolled, tell them where to do it.
 - `get_my_progress` and `list_my_credentials` show where they stand and the
   certificates they have.
+- When no one course is the answer to what the person wants to learn,
+  `make_learning_plan` makes a short plan from the courses they may open. If
+  it answers with a question, ask them, then call it again with their answer.
+  AI makes the plan and it can be wrong: say so. `change_learning_plan`
+  saves it, takes steps out, shares or deletes it, only when they ask;
+  `get_learning_plans` brings back the ones they saved.
 - `read_discussion` shows what people in the course asked and were told,
   thread by thread (one lesson's, with `lesson`), when the site has
   turned its discussion on. When the person is stuck, look there first and
