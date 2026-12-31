@@ -236,7 +236,7 @@ says where it comes from, and the report is made from that:
   PNG in `$REBUILD`, give its path from there, and say so in `written`.
 - **Videos and sound**: List every video file the course holds. Convert a copy
   of an `.flv` to an MP4 with H.264 video and AAC sound with `ffmpeg`. The
-  person adds each to its lesson as a `video` activity in the academy's admin
+  person adds each to its lesson as a `video` activity in the site's admin
   area, which takes the file (up to 500 MB) or an `https` address, with the
   transcript and captions (a `.vtt` file). Until then it is left out. Narration becomes text in a reading.
 

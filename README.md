@@ -13,10 +13,10 @@ setup.
 | [`monopane-old-course`](skills/monopane-old-course/SKILL.md) | Rebuilding an old Flash or SCORM course from its files as a draft course, with a report of what was taken from the original, what the agent wrote and what was left out |
 | [`monopane-user-flow`](skills/monopane-user-flow/SKILL.md) | Users, enrollments, progress, completion and credentials; keeping the API key on a server and giving the browser a user token |
 | [`monopane-quizzes`](skills/monopane-quizzes/SKILL.md) | Writing quizzes, keeping their answers out of the browser, and submitting answers for grading |
-| [`monopane-starter`](skills/monopane-starter/SKILL.md) | Deploying the academy starter to monopane.dev and changing a copy of it |
-| [`monopane-own-header`](skills/monopane-own-header/SKILL.md) | Putting the company's own website header on the academy (a copy of the starter, or one Monopane runs from its template), fed by `academyNav` |
+| [`monopane-starter`](skills/monopane-starter/SKILL.md) | Deploying the starter to monopane.dev and changing a copy of it |
+| [`monopane-own-header`](skills/monopane-own-header/SKILL.md) | Putting the company's own website header on the site (a copy of the starter, or one Monopane runs from its template), fed by `academyNav` |
 | [`hand-in-assistant`](skills/hand-in-assistant/SKILL.md) | A teaching assistant for an instructor: follows the work handed in for a course, drafts feedback and a grade, and grades only once the instructor says yes |
-| [`course-guide`](skills/course-guide/SKILL.md) | A template for your academy's own skill: recommends one or two courses from its `/catalog.json`, and teaches one through its user connector |
+| [`course-guide`](skills/course-guide/SKILL.md) | A template for a skill of your own: recommends one or two courses from your site's `/catalog.json`, and teaches one through its user connector |
 
 ## Install
 
@@ -68,7 +68,7 @@ describe a call that no longer works.
 - API reference: https://api.monopane.io/docs
 - TypeScript SDK: https://www.npmjs.com/package/@monopane/sdk
 - Python SDK: https://pypi.org/project/monopane/
-- The academy starter: https://github.com/monopane-io/astro-academy
+- The starter: https://github.com/monopane-io/astro-academy
 
 This repository is published from Monopane's own and is overwritten on each
 update; changes made here directly are lost.

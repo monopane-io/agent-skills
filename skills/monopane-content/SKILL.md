@@ -49,7 +49,7 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   what to change. A page behind a sign-in or drawn by a script cannot be
   read: its `problem` says so.
 - **A project may ask for approval before publishing** (`contentApproval` on
-  the project, turned on by an owner or admin in the academy's admin area,
+  the project, turned on by an owner or admin in the site's admin area,
   Settings, Approval, or the console). Then an agent, a key, a partner or a member changes only
   drafts: publishing, and any change to what is published or in review, is
   403 `APPROVAL_REQUIRED`. Submit a draft with `status: "in_review"` (and
@@ -108,9 +108,9 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   (`createLiveSession`: `startsAt`, `timeZone`, `durationMinutes`,
   `capacity`, an `https` `joinUrl` or a `location`, or `meetingProvider:
   "zoom"` when a Zoom account is connected), users register for
-  one, and attendance the academy marks completes it (see
+  one, and attendance the project's team marks completes it (see
   https://monopane.io/docs/live-sessions.md). `hand_in` is work a user hands
-  in on the academy's site (text, files or both) for someone at the academy
+  in on the project's site (text, files or both) for someone on its team
   to grade with written feedback: `instructions` (Markdown), `text` and
   `files` (both true unless set), `maxScore` with `passMark` or neither, and
   `reviewers` (accounts or local admins who can grade); a pass completes it
@@ -251,7 +251,7 @@ page.
   `result.courseId` is a new draft course to read through and change. It
   needs the organization's included AI or the environment's AI budget above
   zero (409 `AI_BUDGET_REACHED`
-  otherwise), and is what the academy's admin area offers under Courses,
+  otherwise), and is what the site's admin area offers under Courses,
   "Draft from a document".
 - An old Flash course, or a SCORM course whose source is lost, is rebuilt
   from its files: the `monopane-old-course` skill.

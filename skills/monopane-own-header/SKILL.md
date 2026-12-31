@@ -1,19 +1,19 @@
 ---
 name: monopane-own-header
-description: For a coding agent working in a repository, not a chat. Put a company's own website header (its real Vue, React, Svelte or Astro component, or a rebuild of it) on a Monopane academy, fed the academy's links by academyNav, and show it on a preview, from a copy of the astro-academy starter (push a branch) or on an academy Monopane runs from its template (commit to its source through the API). Use when someone wants the academy to wear their website's header or navigation bar, or pastes the "Bring your own header" prompt from the academy's admin area.
+description: For a coding agent working in a repository, not a chat. Put a company's own website header (its real Vue, React, Svelte or Astro component, or a rebuild of it) on a Monopane site, fed the site's links by academyNav, and show it on a preview, from a copy of the astro-academy starter (push a branch) or on a site Monopane runs from its template (commit to its source through the API). Use when someone wants the site to wear their website's header or navigation bar, or pastes the "Bring your own header" prompt from the site's admin area.
 license: MIT
 ---
 
 # Bring your own header
 
-Monopane's academy starter (https://github.com/monopane-io/astro-academy)
+Monopane's starter (https://github.com/monopane-io/astro-academy)
 chooses its header in one place, the `SiteHeader` import of
-`src/layouts/Base.astro`, and gives any header what the academy needs as data:
+`src/layouts/Base.astro`, and gives any header what the site needs as data:
 `academyNav(Astro)` from `src/lib/academy-nav.ts`.
 
 ```text
 {
-  name: "Acme Academy",                       // the academy's name, linked to "/"
+  name: "Acme",                       // the site's name, linked to "/"
   pages: [{ href: "/", label: "Courses", current: true }, ...],
                                               // My learning, My team, Admin by who is looking
   user: { name: "Ada", email: "..." } | null, // the signed-in user
@@ -24,21 +24,21 @@ chooses its header in one place, the `SiteHeader` import of
 ```
 
 Work with the company's rights to its own website code: Monopane never
-copies it. Where the academy's code is decides how the work gets there:
+copies it. Where the site's code is decides how the work gets there:
 
-- **A copy of the starter** (the academy deploys from a repository): work in
+- **A copy of the starter** (the site deploys from a repository): work in
   that repository and push a branch (step 5).
-- **An academy Monopane runs from its template** (the prompt says so, with
+- **A site Monopane runs from its template** (the prompt says so, with
   the project's ID): Monopane keeps its source. Get it first, work in that
   folder, and commit the files you changed back through the API (step 6).
   Its dependencies and build (`package.json`, `package-lock.json`,
   `astro.config.mjs`, `wrangler.jsonc`) stay the template's, so new versions
-  of it keep reaching the academy: add no integration and no package, and
+  of it keep reaching the site: add no integration and no package, and
   rebuild the header as an Astro component (step 3, the third way). A header
-  that needs its own framework or package takes the academy home first (the
+  that needs its own framework or package takes the site home first (the
   console's Take it home), then follows the steps for a copy.
 
-## 0. On a template: get the academy's source
+## 0. On a template: get the site's source
 
 You need an API key of the project with `deployments:read` and
 `deployments:write` (the console's project settings, API Keys), or the
@@ -59,13 +59,13 @@ status`); it is never pushed anywhere.
 
 ## 1. Find out how the website is built
 
-The admin area's Settings, Import brand, says it for an academy run as its
+The admin area's Settings, Import brand, says it for a site run as its
 own code, in the prompt it offers. Through the API, `POST
 /projects/{projectId}/branding/import` with `{ "address": "acme.com" }`
 answers `site.framework`: `nuxt`, `next`, `astro`, `sveltekit`, `gatsby`,
 `webflow`, `wordpress` or `other`, with the header's links
 (`navigation`) and logo (`proposal.logoUrl`). On a template it answers a
-job (202) and also commits the academy's theme to its source: the answer is
+job (202) and also commits the site's theme to its source: the answer is
 the job's `result` (`GET /projects/{projectId}/jobs/{jobId}`, which takes
 `analytics:read`), and its commit is `result.source.commit`
 (`result.source` is null when Monopane could not write one), so get the source (step 0) after the job
@@ -73,7 +73,7 @@ ends.
 
 ## 2. Add Astro's integration for it (a copy of the starter)
 
-| Website | In the academy | Where its header usually is |
+| Website | In the site | Where its header usually is |
 | --- | --- | --- |
 | Nuxt | `npx astro add vue` | `components/` or `app/components/` (`AppHeader.vue`), used from `layouts/default.vue` or `app.vue` |
 | Next.js | `npx astro add react` | `components/` or `app/` (`Header.tsx`), used from `app/layout.tsx` |
@@ -119,7 +119,7 @@ import SiteHeader from "../components/company/Header.astro";
 
 Leave `src/components/blocks/SiteHeader.astro` as it is: it is the file of
 the template's that changes most, and on a template an edit to it conflicts
-with every new version that changes it, which holds the academy on its
+with every new version that changes it, which holds the site on its
 version.
 
 In the component, render `nav.pages` (with `aria-current="page"` on the

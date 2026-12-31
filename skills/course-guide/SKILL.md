@@ -1,12 +1,12 @@
 ---
 name: course-guide
-description: A template for making an academy's own skill, not for use as it is. Copy it and set the academy's address, and the copy recommends courses and learning paths from the academy's published catalogue (its /catalog.json or /llms.txt) and teaches the chosen course through its user connector. Use when making such a skill for an academy.
+description: A template for making a site's own skill, not for use as it is. Copy it and set the site's address, and the copy recommends courses and learning paths from the site's published catalogue (its /catalog.json or /llms.txt) and teaches the chosen course through its user connector. Use when making such a skill for a site.
 license: MIT
 ---
 
 # Course guide
 
-An academy built on Monopane (the starter, or any site that does the same)
+A site built on Monopane (the starter, or any site that does the same)
 publishes its catalogue in two files on its own address:
 
 - `/catalog.json`: every published course and learning path, with its
@@ -21,23 +21,23 @@ publishes its catalogue in two files on its own address:
 Both are public and the same for everyone. Nothing in them is about the
 person asking.
 
-**To make this your academy's skill**, copy this folder, rename it (for
-example `acme-academy-guide`), change `name` and `description` above to name
-your academy and say when to use it, and set the address below. The people
+**To make this a skill of your own**, copy this folder, rename it (for
+example `acme-course-guide`), change `name` and `description` above to name
+your site and say when to use it, and set the address below. The people
 who take your courses install it like any other skill.
 
 ```text
-Academy: https://academy.example.com
+Site: https://learn.example.com
 ```
 
-While that address is still `academy.example.com`, this is the template and
-no academy's: ask for the academy's address, and never fetch that one.
+While that address is still `learn.example.com`, this is the template and
+no site's: ask for the site's address, and never fetch that one.
 
 ## Recommending
 
 1. Ask what the person wants to be able to do, and how much they already
    know, if they have not said.
-2. Read `<academy>/catalog.json` (or `/llms.txt`). When the catalogue is
+2. Read `<site>/catalog.json` (or `/llms.txt`). When the catalogue is
    long, or the person names something a course would teach rather than a
    subject, search it instead: its `search` address searches the lessons'
    text too. Never guess a course that is not in it, and never invent an
@@ -59,25 +59,25 @@ no academy's: ask for the academy's address, and never fetch that one.
    a match.
 
 This is the ranking in code, for an agent that can run it. It asks the
-academy's own search, and scores the catalogue itself only for an academy
+site's own search, and scores the catalogue itself only for a site
 that has none:
 
 ```js
-const academy = process.env.ACADEMY_URL; // https://academy.example.com
-const wants = "get started with the academy";
+const site = process.env.SITE_URL; // https://learn.example.com
+const wants = "get started with the product";
 
-const reply = await fetch(`${academy}/catalog.json`);
-if (!reply.ok) throw new Error(`No catalogue at ${academy}: ${reply.status}`);
+const reply = await fetch(`${site}/catalog.json`);
+if (!reply.ok) throw new Error(`No catalogue at ${site}: ${reply.status}`);
 const catalog = await reply.json();
 
 let ranked;
 if (catalog.search) {
-	// The academy's search: titles, topics, descriptions and the lessons' text, best first.
+	// The site's search: titles, topics, descriptions and the lessons' text, best first.
 	const found = await fetch(catalog.search.replace("{query}", encodeURIComponent(wants)));
-	if (!found.ok) throw new Error(`The search at ${academy} answered ${found.status}`);
+	if (!found.ok) throw new Error(`The search at ${site} answered ${found.status}`);
 	ranked = (await found.json()).courses.slice(0, 2);
 } else {
-	// An older academy: score each course by the words in its title, tags and description.
+	// An older site: score each course by the words in its title, tags and description.
 	const words = wants.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 2);
 	const score = (course) => {
 		const title = course.title.toLowerCase();
@@ -119,14 +119,14 @@ for (const path of catalog.paths.filter((entry) => best && entry.courses.include
 ## Teaching a course
 
 Taking a course, recording progress and earning a certificate need the
-person's own account at the academy. An academy can offer its **user
+person's own account at the site. A site can offer its **user
 connector**, an MCP server at
 `https://api.monopane.io/projects/<project>/learn/mcp` (or at `/mcp` on
-the academy's own address when Monopane hosts it, such as
+the site's own address when Monopane hosts it, such as
 `https://learn.acme.com/mcp`: `/catalog.json` names it as `connector.url`), which the person
 connects to their agent. An agent that takes a connector's address signs
-the person in on the academy (`/connect`) and needs no key; for an agent
-that takes a header, the academy gives them a credential (sent as
+the person in on the site (`/connect`) and needs no key; for an agent
+that takes a header, the site gives them a credential (sent as
 `Authorization: Bearer <credential>`). With it connected:
 
 - `search_courses` and `get_course` find a course and show its outline,
@@ -135,27 +135,27 @@ that takes a header, the academy gives them a credential (sent as
   Teach it in your own words and check understanding before moving on, then
   `record_progress` with `completed`.
 - A quiz comes **without its answers**. Ask each question, let the person
-  answer, and send their answers with `submit_quiz`: the academy grades it.
+  answer, and send their answers with `submit_quiz`: the site grades it.
   Never answer for them or hint at the right option before they submit.
 - An acknowledgement is a statement the person confirms. Show it word for
   word, and call `confirm_acknowledgement` only once they say they confirm it.
-- A live session happens at a set time in the academy's own meeting tool.
+- A live session happens at a set time in the site's own meeting tool.
   Tell the person the sessions with places left, in their time zone, and
   call `register_for_live_session` with the one they choose (a full one
   puts them on its waiting list). Once registered, give them its time and
-  their join link. The academy marks who attended, which completes it:
+  their join link. The people who run it mark who attended, which completes it:
   never record it yourself.
 - Labs, practice tasks, SCORM packages and content providers' courses run on
-  the academy's site; send the person there.
-- Enrolling and buying happen on the academy's site. When a tool says the
+  the project's site; send the person there.
+- Enrolling and buying happen on the project's site. When a tool says the
   person is not enrolled, tell them where to do it.
 - `get_my_progress` and `list_my_credentials` show where they stand and the
   certificates they have.
 - `read_discussion` shows what people in the course asked and were told,
-  thread by thread (one lesson's, with `lesson`), when the academy has
+  thread by thread (one lesson's, with `lesson`), when the site has
   turned its discussion on. When the person is stuck, look there first and
   point them to the thread that settles it. It only reads: a post is the
-  person's own words, written on the academy's site, never by you.
+  person's own words, written on the project's site, never by you.
 
 Without the connector, link the course's page and let the person take it
 there.

@@ -1,10 +1,10 @@
 ---
 name: monopane-starter
-description: For a coding agent working in a repository, not a chat. Deploy Monopane's academy starter (an Astro site with a course catalogue, lesson player, quizzes, progress and certificates) to monopane.dev from the person's own GitHub repository, follow its deployments, and change a copy of it. Use when someone wants a site for the people taking their Monopane courses, asks to deploy or host one, or is working in a copy of the astro-academy starter.
+description: For a coding agent working in a repository, not a chat. Deploy Monopane's starter (an Astro site with a course catalogue, lesson player, quizzes, progress and certificates) to monopane.dev from the person's own GitHub repository, follow its deployments, and change a copy of it. Use when someone wants a site (or an academy) for the people taking their Monopane courses, asks to deploy or host one, or is working in a copy of the astro-academy starter.
 license: MIT
 ---
 
-# The academy starter
+# The starter
 
 Monopane keeps the courses; the starter is a ready-made site that shows
 them: https://github.com/monopane-io/astro-academy. Monopane hosts it at
@@ -33,9 +33,9 @@ own address. The repository needs no workflow, deploy script or secret.
 
    ```text
    POST https://api.monopane.io/projects/{projectId}/github/template-authorization
-   {"template": {"starter": "astro-academy", "repositoryName": "academy"}}
+   {"template": {"starter": "astro-academy", "repositoryName": "training"}}
 
-   → 200 {"url": "<GitHub's approval page>", "address": "https://academy.monopane.dev", "repository": "<account>/academy"}
+   → 200 {"url": "<GitHub's approval page>", "address": "https://training.monopane.dev", "repository": "<account>/training"}
    ```
 
    Either takes an owner or admin of the project's organization.
@@ -81,7 +81,7 @@ for (const deployment of deployments.data) {
 
 ## Before real people use it
 
-- A new academy has no courses and says so. Offer to write a first one (the
+- A new site has no courses and says so. Offer to write a first one (the
   `monopane-content` skill), or the person writes it at `/admin` on the
   site, signed in with their Monopane account ("Sign in with a Monopane
   account instead" on the page that opens).
@@ -95,8 +95,8 @@ for (const deployment of deployments.data) {
   the person to set as secrets; never write them into the repository or the
   conversation. A copy run on the person's own Cloudflare account starts in
   demo mode.
-- The academy can have an AI tutor at the foot of its catalogue and under
-  each lesson: it answers people's questions from the academy's own courses,
+- The site can have an AI tutor at the foot of its catalogue and under
+  each lesson: it answers people's questions from the site's own courses,
   with links to the lessons it used, and never answers a quiz they have
   open. It is off until an owner or admin turns it on (the admin area's
   Settings, AI tutor; or `PUT /projects/{projectId}/tutor-settings` with
@@ -113,8 +113,8 @@ for (const deployment of deployments.data) {
   comes from five values at the top of `src/styles/global.css` (`--brand`,
   `--brand-dark`, `--brand-font`, `--brand-radius`, `--brand-tint`); every other colour,
   light and dark, is worked out from them, so do not write fixed colours.
-  To restyle an academy without a commit, set the project's branding
-  instead (the academy's admin area, `/admin/settings`; or `PUT
+  To restyle a site without a commit, set the project's branding
+  instead (the site's admin area, `/admin/settings`; or `PUT
   /projects/{projectId}/branding` with `color`, `darkColor` (dark mode's
   own main colour; null: worked out from `color`), `headerColor` (a colour
   to fill the header with, for a logo made for a coloured bar; its words
@@ -126,7 +126,7 @@ for (const deployment of deployments.data) {
   branding that copies it, with the links of its header (`navigation`)
   and its style (`header.style`: `bar`, or `floating` when the site's
   header is inset and rounded), and changes nothing. In `academy.json`,
-  `header.style` and `navigation` set the academy's own header.
+  `header.style` and `navigation` set the site's own header.
   Pages compose components (`src/components/ui`), blocks
   (`src/components/blocks`) and layouts (`src/layouts`); "The pieces" in
   `DESIGN.md` names them all, and `/design` shows most of them under `npm run dev`.
@@ -144,17 +144,17 @@ for (const deployment of deployments.data) {
   and end (`ms-`, `pe-`, `text-start`), never left and right: a language
   written right to left mirrors the pages. `DESIGN.md`, "Words in every
   language", has the rest. The admin area is in English.
-- **To add a language** to an academy run as its own code: copy
+- **To add a language** to a site run as its own code: copy
   `src/messages/en.ts` to `src/messages/<tag>.ts` (a BCP 47 tag such as
   `it` or `ja`), translate every message keeping each `{placeholder}` and
   giving counted ones the plural forms the language has, and add the tag to
-  `words.languages` in `academy.json` (`words.language` is the academy's
+  `words.languages` in `academy.json` (`words.language` is the site's
   own, offered always). Visitors then choose it from the list at the foot of
-  every page, or get it from their browser. An academy run from a
+  every page, or get it from their browser. A site run from a
   template offers only the languages Monopane ships
   (`PUT /projects/{projectId}/template-settings` with `words.language` and
   `words.languages`).
-- To put the company's own website header on the academy (the real
+- To put the company's own website header on the site (the real
   component, not a lookalike), follow `DESIGN.md`, "Bring your own header",
   and the `monopane-own-header` skill: the header renders
   `academyNav(Astro)` from `src/lib/academy-nav.ts`. Import brand's
