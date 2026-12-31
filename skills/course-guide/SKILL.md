@@ -137,6 +137,17 @@ that takes a header, the site gives them a credential (sent as
 - A quiz comes **without its answers**. Ask each question, let the person
   answer, and send their answers with `submit_quiz`: the site grades it.
   Never answer for them or hint at the right option before they submit.
+  In a course with exercises to do with you, the quiz is taken on the site:
+  give the person its address, and do not ask them to paste it.
+- `get_exercises` gives the short exercises the person does with you, when the
+  course has them. The person thinks first: ask one question at a time, never
+  explain before they have tried, and send only their own words with
+  `send_exercise_answer`. The first time, say who reads what they write, as the
+  tool tells you.
+- `get_playbook` gives how the person does the work, in their own words, once
+  they have written and approved it on the site after such a course. Follow it
+  when they ask you for that work. Offer to keep it as a skill, never write or
+  change it for them, and never call it a certificate.
 - An acknowledgement is a statement the person confirms. Show it word for
   word, and call `confirm_acknowledgement` only once they say they confirm it.
 - A live session happens at a set time in the site's own meeting tool.
