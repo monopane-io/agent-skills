@@ -95,11 +95,11 @@ for (const deployment of deployments.data) {
   the person to set as secrets; never write them into the repository or the
   conversation. A copy run on the person's own Cloudflare account starts in
   demo mode.
-- The site can have an AI tutor at the foot of its catalogue and under
+- The site can have an AI tutor at the foot of its catalogue and beside
   each lesson: it answers people's questions from the site's own courses,
-  with links to the lessons it used, and never answers a quiz they have
-  open. It is off until an owner or admin turns it on (the admin area's
-  Settings, AI tutor; or `PUT /projects/{projectId}/tutor-settings` with
+  with links to the lessons it used, explains words selected in a lesson, asks
+  practice questions about it, and never answers a quiz they have open. It is off until an owner or admin turns it on (the admin area's
+  Settings, Tutor; or `PUT /projects/{projectId}/tutor-settings` with
   `{ "enabled": true }`) and has a monthly AI budget of its own, which an
   owner or admin sets themselves, since every answer costs (the admin area's
   Settings, AI budget, or the console):
