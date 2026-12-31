@@ -133,7 +133,10 @@ for (const deployment of deployments.data) {
 - Page files are markup. What a page does lives in `src/lib/pages.ts`, and
   the admin area's in `src/lib/admin/`. The site's API key is read on the
   server only; `npm run test:build` fails if it reaches what is sent to
-  browsers.
+  browsers. It reads courses and signs people in, and reaches nobody's
+  records: a page about the signed-in person runs with their own session
+  token (`asPerson` in `src/lib/bookmark.ts`, set by the middleware), so
+  never read another user's data on a page, nor widen the key to do it.
 - **Words are messages.** Every word of a user page is in
   `src/messages/<tag>.ts`, one file per language (`en`, `fr`, `de`, `es`,
   `pt-BR`; `en.ts` is the reference), and a page asks for it with
