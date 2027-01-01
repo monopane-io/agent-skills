@@ -93,8 +93,10 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   https://monopane.io/docs/content-model.md). `lab` is hands-on work in the
   person's own product: `mode: "check"` with 1 to 20 `steps` (`id`, `title`,
   Markdown `instructions`, and a public `https` `checkUrl` on their backend,
-  which Monopane asks, signed, whether the user did the step) and optional
-  `sequential`, `mode: "embed"` with a lab provider's `embedUrl`, or
+  which Monopane asks, signed, whether the user did the step; optional
+  `points` and `hints`) and optional `sequential`, `passMark` and
+  `environmentUrl` (their address that makes each person a place to work),
+  `mode: "embed"` with a lab provider's `embedUrl`, or
   `mode: "lti"` with the `providerId` of a registered lab provider and the
   lab's `launchUrl` there: it opens signed in and sends its score back. Checks
   are signed with the environment's check secret, which an owner or admin
