@@ -100,7 +100,10 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   `mode: "lti"` with the `providerId` of a registered lab provider and the
   lab's `launchUrl` there: it opens signed in and sends its score back. Checks
   are signed with the environment's check secret, which an owner or admin
-  makes (see https://monopane.io/docs/labs.md). `practice` is a task on the
+  makes (see https://monopane.io/docs/labs.md). Before publishing a lab with an
+  `environmentUrl`, test it (`POST /projects/{projectId}/activities/{activityId}/tests`,
+  or the connector's `test_lab`): it proves that each step's check fails before
+  the work is done and passes after. `practice` is a task on the
   person's own site, graded by their own backend: `url` (`https`, where the
   task is) and `description`; their backend reports each attempt's result
   with a key that has `assessments:write`, and a passed one completes it
