@@ -1,6 +1,6 @@
 ---
 name: monopane-content
-description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice, live_session, hand_in or role_play), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice, live_session, hand_in, role_play or taught_session), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ environment:
 Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 ├── Module        mod_...   optional: groups lessons
 │   └── Lesson    lsn_...
-│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session | hand_in | role_play
+│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session | hand_in | role_play | taught_session
 └── Lesson        lsn_...   a lesson may sit directly under the course
     └── Activity  act_...
 ```
@@ -125,7 +125,14 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   `backgroundCourseId`; finishing it completes it, whatever the feedback says. Try
   it (`tryRolePlay`, or the connector's `try_role_play`) before publishing. It needs the
   AI budget of the tutor and role-plays (see
-  https://monopane.io/docs/role-plays.md). A `video`'s `url`
+  https://monopane.io/docs/role-plays.md). `taught_session` is the AI tutor
+  teaching a subject from your sources: `subject`, `level`, `minutes`,
+  `sources` (courses, and PDFs uploaded to the lesson) and an `outline` of
+  sections, each with an `id`, a `title`, `goals` and the lessons it is taught
+  from. `draftSessionOutline` (the connector's `draft_session_outline`) writes the outline;
+  it is published only once tried as it is (`tryTaughtSession`, or
+  `try_taught_session`), on the same budget (see
+  https://monopane.io/docs/taught-sessions.md). A `video`'s `url`
   is a video host's page, a file elsewhere, or an MP4 (H.264, up to 500 MB)
   kept by Monopane. It also keeps SCORM packages and the pictures and PDFs of
   courses (a course's cover, a reading's picture), and a video's `captions`

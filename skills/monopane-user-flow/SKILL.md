@@ -27,6 +27,10 @@ create the user (your own ID as externalId)
   bundles, `NEXT_PUBLIC_`/`PUBLIC_`/`VITE_` variables, mobile apps, the
   repository or the conversation. Name only the scopes the code needs
   (`users:write`, `enrollments:write`, `progress:write`, ...).
+  To replace one, rotate it rather than making another: the connector's
+  `rotate_api_key` (or `monopane keys rotate`, from version 0.4.0 of
+  the command line, which writes the env file itself) gives a key like it, and both work for 24 hours unless you say
+  otherwise. Put the new one everywhere the old one is used before then.
 - When a browser or app should call Monopane directly (read a lesson, record
   progress, submit a quiz), the server signs the person in, then makes a
   **user token** with `createUserToken` and hands that over. The token acts
