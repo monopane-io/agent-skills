@@ -1,6 +1,6 @@
 ---
 name: monopane-content
-description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice, live_session or hand_in), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice, live_session, hand_in or role_play), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ environment:
 Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 ├── Module        mod_...   optional: groups lessons
 │   └── Lesson    lsn_...
-│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session | hand_in
+│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session | hand_in | role_play
 └── Lesson        lsn_...   a lesson may sit directly under the course
     └── Activity  act_...
 ```
@@ -114,7 +114,16 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   to grade with written feedback: `instructions` (Markdown), `text` and
   `files` (both true unless set), `maxScore` with `passMark` or neither, and
   `reviewers` (accounts or local admins who can grade); a pass completes it
-  (see https://monopane.io/docs/hand-ins.md). A `video`'s `url`
+  (see https://monopane.io/docs/hand-ins.md). `role_play` is a conversation
+  by text with a character an AI plays, with feedback only the user sees:
+  `situation` (Markdown), `userRole`, `goal`, `characterName`, `character`
+  (who they are and want; only the AI reads it), `opening` (their first words),
+  `criteria` (1 to 8 things good looks like), and optional `difficulty`
+  (`easy_going`, `neutral`, `difficult`), `maxTurns` (3 to 20) and
+  `backgroundCourseId`; finishing it completes it, whatever the feedback says. Try
+  it (`tryRolePlay`, or the connector's `try_role_play`) before publishing. It needs the
+  AI budget of the tutor and role-plays (see
+  https://monopane.io/docs/role-plays.md). A `video`'s `url`
   is a video host's page, a file elsewhere, or an MP4 (H.264, up to 500 MB)
   kept by Monopane. It also keeps SCORM packages and the pictures and PDFs of
   courses (a course's cover, a reading's picture), and a video's `captions`
