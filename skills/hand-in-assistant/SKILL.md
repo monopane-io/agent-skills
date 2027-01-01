@@ -57,12 +57,15 @@ first. Take them in that order; pass `nextCursor` back as `cursor` while
 - `get_hand_in` (`project_id`, `enrollment_id`, `hand_in_id`) gives the
   user's text, its files' names, types and sizes, its `status` and its
   `number` (2 or more: an earlier attempt was not passed; `list_hand_ins`
-  with the `activity_id` and `user_id` shows its feedback). Draft only for
+  with the `activity_id` and `user_id` shows its feedback). When the work is
+  graded by a scoring guide it has `scoringGuide`: the criteria, each with
+  its levels and sometimes a `graderNote`, which is for whoever grades and
+  never for the user. Draft only for
   a hand-in whose status is `waiting`: `replaced` was handed in again (draft
   the new one), `passed` or `not_passed` is graded already.
 - `get_activity` gives the instructions (`config.instructions`, Markdown)
-  and how it is graded: `maxScore` and `passMark` for points, or neither for
-  passed or not. It takes the lesson's ID, which a hand-in does not carry:
+  and how it is graded: `maxScore` and `passMark` for points, a scoring guide
+  (`scoringGuideId`), or neither for passed or not. It takes the lesson's ID, which a hand-in does not carry:
   once per course, list the course's lessons (`list_lessons`) and each
   lesson's activities (`list_activities`), paging each while `hasMore` is
   true, and keep which lesson holds each
@@ -77,12 +80,18 @@ before saying yes.
 
 ## 3. Draft
 
-Grade against the activity's instructions and nothing else: no rubric is
-invented, and a criterion the instructions do not ask for is not marked
+Grade against the activity's instructions, and its scoring guide when it has
+one, and nothing else: no rubric is invented, and a criterion the instructions do not ask for is not marked
 down. Write:
 
 - **points**, from 0 to `maxScore` (it passes at `passMark` or more), or
   **passed**, true or false, for an activity without `maxScore`;
+- **criteria**, in place of those, for work with a `scoringGuide`: each
+  criterion once, with its `level` (0 for the lowest) and a `reason` the
+  user reads. Give `cannotJudge: true` in place of the level when the work
+  does not show it: then nothing is graded, the work waits, and the
+  instructor decides what to do. Monopane works out the total and whether
+  it passes: say neither before it does;
 - **note**, the feedback the user reads: plain text, 1 to 5,000
   characters. Say what the work does well, what falls short of the
   instructions and how to fix it, quoting their work where it helps. Not
@@ -110,7 +119,7 @@ No answer is no. Never grade a hand-in the instructor has not answered.
 ## 5. Grade
 
 On a yes, call `grade_hand_in` with `project_id`, `enrollment_id`,
-`hand_in_id`, the approved `points` or `passed`, `note`, `headline` if any,
+`hand_in_id`, the approved `points`, `passed` or `criteria`, `note`, `headline` if any,
 and `generated_by`:
 
 - `ai` when the words are the assistant's draft, approved as they are or
@@ -121,7 +130,8 @@ and `generated_by`:
 Then say it is graded, and go on to the next. A refusal means the work
 cannot take this grade: 409 `HAND_IN_REPLACED` (the user handed in again:
 draft the new one), 409 `ALREADY_GRADED` (someone graded it first: drop the
-draft), 409 `INVALID_STATE` (the enrollment was dropped: the work waits
+draft), 409 `CANNOT_JUDGE` (a criterion could not be judged: the work waits),
+409 `INVALID_STATE` (the enrollment was dropped: the work waits
 until it is active again) and 422 `INVALID_TYPE` (the activity is no longer
 a hand-in: it is not graded). Leave the last two, and tell the instructor.
 Never grade again to change a grade; a wrong "not passed" is put right by
