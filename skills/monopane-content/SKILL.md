@@ -96,9 +96,14 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   which Monopane asks, signed, whether the user did the step; optional
   `points` and `hints`) and optional `sequential`, `passMark` and
   `environmentUrl` (their address that makes each person a place to work),
-  `mode: "embed"` with a lab provider's `embedUrl`, or
+  `mode: "embed"` with a lab provider's `embedUrl`,
   `mode: "lti"` with the `providerId` of a registered lab provider and the
-  lab's `launchUrl` there: it opens signed in and sends its score back. Checks
+  lab's `launchUrl` there: it opens signed in and sends its score back, or
+  `mode: "ai"`, `kind: "find_and_fix"`: a piece of AI work (`format` `text`,
+  `table` or `code`, in `parts`) with planted `errors` the person corrects, each
+  with what is accepted and an `explanation`, and always a `goodAnswer` and a
+  `poorAnswer`, which are tried when it is published; the starter has no page for
+  it yet. Checks
   are signed with the environment's check secret, which an owner or admin
   makes (see https://monopane.io/docs/labs.md). Before publishing a lab with an
   `environmentUrl`, test it (`POST /projects/{projectId}/activities/{activityId}/tests`,
