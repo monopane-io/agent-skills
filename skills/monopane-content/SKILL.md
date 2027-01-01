@@ -1,6 +1,6 @@
 ---
 name: monopane-content
-description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice, live_session, hand_in, role_play or taught_session), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
+description: Model and write course content in Monopane (courses, optional modules, lessons, activities of type reading, video, external_link, embed, quiz, scorm, lab, practice, live_session, hand_in, observation, role_play or taught_session), order it and publish it, with @monopane/sdk or the API. Use when creating, importing, restructuring or publishing courses in a Monopane project, or when code reads course content to show it on a site.
 license: MIT
 ---
 
@@ -14,7 +14,7 @@ environment:
 Course            crs_...   title, slug (unique, lowercase-and-hyphens)
 ├── Module        mod_...   optional: groups lessons
 │   └── Lesson    lsn_...
-│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session | hand_in | role_play | taught_session
+│       └── Activity  act_...   reading | video | external_link | embed | quiz | scorm | lab | practice | live_session | hand_in | observation | role_play | taught_session
 └── Lesson        lsn_...   a lesson may sit directly under the course
     └── Activity  act_...
 ```
@@ -124,7 +124,11 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   to grade with written feedback: `instructions` (Markdown), `text` and
   `files` (both true unless set), `maxScore` with `passMark` or neither, and
   `reviewers` (accounts or local admins who can grade); a pass completes it
-  (see https://monopane.io/docs/hand-ins.md). `role_play` is a conversation
+  (see https://monopane.io/docs/hand-ins.md). `observation` is work someone
+  watches the user do and signs by a link on their phone: `instructions`,
+  `scoringGuideId` (a published scoring guide, always), `assessors` (`people`,
+  `manager`, `outside`: ask who they are, never make up an address) and
+  `linkDays` (same guide). `role_play` is a conversation
   by text with a character an AI plays, with feedback only the user sees:
   `situation` (Markdown), `userRole`, `goal`, `characterName`, `character`
   (who they are and want; only the AI reads it), `opening` (their first words),
