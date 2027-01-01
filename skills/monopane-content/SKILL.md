@@ -105,7 +105,7 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   `poorAnswer`, which are tried when it is published; the starter has no page for
   it yet. Checks
   are signed with the environment's check secret, which an owner or admin
-  makes (see https://monopane.io/docs/labs.md). Before publishing a lab with an
+  makes (see https://monopane.io/docs/labs.md and the `monopane-labs` skill). Before publishing a lab with an
   `environmentUrl`, test it (`POST /projects/{projectId}/activities/{activityId}/tests`,
   or the connector's `test_lab`): it proves that each step's check fails before
   the work is done and passes after. `practice` is a task on the
