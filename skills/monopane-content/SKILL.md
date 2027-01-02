@@ -94,8 +94,10 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   person's own product: `mode: "check"` with 1 to 20 `steps` (`id`, `title`,
   Markdown `instructions`, and a public `https` `checkUrl` on their backend,
   which Monopane asks, signed, whether the user did the step; optional
-  `points` and `hints`) and optional `sequential`, `passMark` and
-  `environmentUrl` (their address that makes each person a place to work),
+  `points`, `hints` and `area`) and optional `sequential`, `passMark`,
+  `environmentUrl` (their address that makes each person a place to work) and
+  `exam` (`timeLimitMinutes`, `maxAttempts`, `cooldownMinutes`: an unsupervised
+  exam, checked at its end; make practice a second lab),
   `mode: "embed"` with a lab provider's `embedUrl`,
   `mode: "lti"` with the `providerId` of a registered lab provider and the
   lab's `launchUrl` there: it opens signed in and sends its score back, or
