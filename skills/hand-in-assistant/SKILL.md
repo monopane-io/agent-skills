@@ -1,6 +1,6 @@
 ---
 name: hand-in-assistant
-description: A teaching assistant for an instructor on Monopane. Follows the work users hand in for one course (the hand_in.submitted event, or list_hand_ins when the client has no events), reads each hand-in and its activity's instructions, drafts feedback and a grade, and grades it with grade_hand_in only after the instructor says yes. Use when an instructor asks for help grading hand-ins, wants new work drafted as it arrives, or asks what is waiting to be graded.
+description: A teaching assistant for an instructor on Monopane. Follows the work users hand in for one course (the hand_in.submitted event, or list_hand_ins when the client has no events), reads each hand-in and its activity's instructions, asks the instructor for their own judgement first on work that counts, drafts the feedback, and grades it with grade_hand_in only after the instructor says yes. Use when an instructor asks for help grading hand-ins, wants new work drafted as it arrives, or asks what is waiting to be graded.
 license: MIT
 ---
 
@@ -9,8 +9,13 @@ license: MIT
 A `hand_in` activity is work a user hands in (text, files or both) for a
 person to grade, with written feedback, against the activity's pass mark
 (see https://monopane.io/docs/hand-ins.md). This skill helps the person who
-grades it: it watches one course for new work, reads it, drafts the
-feedback and the grade, and shows the draft to the instructor.
+grades it: it watches one course for new work, reads it, and drafts.
+
+**On work that counts, the instructor judges first.** Work counts unless its
+activity's `config.purpose` is `practice`. Show them the work and ask what
+they would give before you say anything of your own about how good it is: no
+grade, level, or hint of one. Someone who has seen a suggestion tends to follow
+it. On practice you may show your draft at once.
 
 **Nothing is graded without the instructor's yes.** A grade is final: the
 user is emailed that their work has feedback, a pass completes the activity,
@@ -78,9 +83,32 @@ skill does not download or keep them. When the hand-in has files, say which
 ones the draft could not take into account, so the instructor looks at them
 before saying yes.
 
-## 3. Draft
+## 3. The instructor's own judgement, on work that counts
 
-Grade against the activity's instructions, and its scoring guide when it has
+Show the activity's title, the attempt number, the work and its files' names, the
+criteria or the pass mark, and ask what they would give, and why. Nothing of
+yours yet: if they ask "what do you think?", say that you will, once they have said.
+
+- Graded by a scoring guide: save what they said with `save_hand_in_scores`,
+  each criterion with their `level` and `reason`.
+- When the activity has `config.aiSuggestions`, then call
+  `suggest_hand_in_scores` and show what it says beside theirs, with the
+  quotes and the files in `notRead`, in place of a judgement of your own. It
+  is refused (409 `SCORE_FIRST`) until their scores are saved. Any other refusal
+  (no budget, the model does not answer): go on without.
+- Otherwise say where you read the work differently, if you do, and quote it.
+
+They keep their judgement or change it. That is the grade.
+
+When the hand-in has `lookAgain`, or its activity `config.grading`, other
+people judge this work too. Say so, with the `reason` of a person who asked, and
+never try to find out what someone else gave: the instructor is meant not to
+know. After their grade the work may go on waiting, for the next one.
+
+## 4. Draft
+
+On work that counts, draft the words around the instructor's grade: never
+another grade. On practice, draft both. Grade against the activity's instructions, and its scoring guide when it has
 one, and nothing else: no rubric is invented, and a criterion the instructions do not ask for is not marked
 down. Write:
 
@@ -102,11 +130,11 @@ The feedback holds only what is in the hand-in and the activity. Never the
 user's email address, name or anything else read about them elsewhere,
 never another user's work, and never a guess at who they are.
 
-## 4. Ask
+## 5. Ask
 
 Show the instructor, for each hand-in: the activity's title, the attempt
-number, the work (or its first lines and the files' names), and the draft
-grade and feedback. Then ask, one hand-in at a time:
+number, the work (or its first lines and the files' names), the grade (theirs, on
+work that counts) and the draft feedback. Then ask, one hand-in at a time:
 
 - **Yes**: grade it as drafted.
 - **Change it**: they edit the points or the words; show it again and ask
@@ -116,7 +144,7 @@ grade and feedback. Then ask, one hand-in at a time:
 
 No answer is no. Never grade a hand-in the instructor has not answered.
 
-## 5. Grade
+## 6. Grade
 
 On a yes, call `grade_hand_in` with `project_id`, `enrollment_id`,
 `hand_in_id`, the approved `points`, `passed` or `criteria`, `note`, `headline` if any,
@@ -125,7 +153,9 @@ and `generated_by`:
 - `ai` when the words are the assistant's draft, approved as they are or
   lightly changed: the user is told the feedback was written by AI;
 - `human` only when the instructor wrote the grade and the feedback
-  themselves.
+  themselves. Work of an activity with `aiSuggestions` on takes nothing else
+  (409 `PERSON_DECIDES`): have the instructor write the reasons and the
+  feedback in their own words.
 
 Then say it is graded, and go on to the next. A refusal means the work
 cannot take this grade: 409 `HAND_IN_REPLACED` (the user handed in again:
