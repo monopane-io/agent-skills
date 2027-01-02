@@ -76,7 +76,7 @@ code is needed.
 - `get_activity` returns the answer keys. Never show them to someone who is
   going to take the quiz.
 - `get_activity_results` with `type: "quiz"` and no `activity_id` lists
-  the quizzes; with an `activity_id`, it gives each question's results.
+  the quizzes, the lowest first score first and at most 50; with an `activity_id`, it gives each question's results.
 
 ## Rules that matter
 
