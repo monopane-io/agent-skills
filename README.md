@@ -13,6 +13,7 @@ setup.
 | [`monopane-old-course`](skills/monopane-old-course/SKILL.md) | Rebuilding an old Flash or SCORM course from its files as a draft course, with a report of what was taken from the original, what the agent wrote and what was left out |
 | [`monopane-user-flow`](skills/monopane-user-flow/SKILL.md) | Users, enrollments, progress, completion and credentials; keeping the API key on a server and giving the browser a user token |
 | [`monopane-quizzes`](skills/monopane-quizzes/SKILL.md) | Writing quizzes, keeping their answers out of the browser, and submitting answers for grading |
+| [`monopane-certifications`](skills/monopane-certifications/SKILL.md) | Turning a certification program someone describes into rules, trying them on made-up people before a person publishes, and saying why someone is or is not certified |
 | [`monopane-labs`](skills/monopane-labs/SKILL.md) | The product's half of a hands-on lab: a handler to copy, a worked example, and how to choose the steps, write the functions and run the lab's test until it passes |
 | [`monopane-starter`](skills/monopane-starter/SKILL.md) | Deploying the starter to monopane.dev and changing a copy of it |
 | [`monopane-own-header`](skills/monopane-own-header/SKILL.md) | Putting the company's own website header on the site (a copy of the starter, or one Monopane runs from its template), fed by `academyNav` |
