@@ -104,8 +104,12 @@ Course            crs_...   title, slug (unique, lowercase-and-hyphens)
   `mode: "ai"`, `kind: "find_and_fix"`: a piece of AI work (`format` `text`,
   `table` or `code`, in `parts`) with planted `errors` the person corrects, each
   with what is accepted and an `explanation`, and always a `goodAnswer` and a
-  `poorAnswer`, which are tried when it is published; the starter has no page for
-  it yet. Checks
+  `poorAnswer`, which are tried when it is published, or
+  `mode: "ai"`, `kind: "prompt"`: a `description` of a task the person writes a
+  prompt for, the `model` that runs it, `examples` they try it on and
+  `hiddenCases` it is tested on, each with an `input` and the `checks` its answer
+  has to meet, and again both answers, which `test_lab` tries. It needs a budget
+  for AI labs. The starter has no page for either kind yet. Checks
   are signed with the environment's check secret, which an owner or admin
   makes (see https://monopane.io/docs/labs.md and the `monopane-labs` skill). Before publishing a lab with an
   `environmentUrl`, test it (`POST /projects/{projectId}/activities/{activityId}/tests`,
